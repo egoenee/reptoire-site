@@ -40,6 +40,11 @@
 .stack .k { flex: none; font-size: 13.5px; font-weight: 600; }
 .stack button { width: 84%; justify-content: center; border: 2px dashed var(--line); background: transparent; color: var(--muted); font-weight: 700; cursor: pointer; }
 .stack button:hover { border-color: var(--ink-muted); color: var(--ink); }
+/* hold and drag to reorder: plates in the stack, exercises in a workout */
+.stack a, .row .rh { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.dragging { position: relative; z-index: 5; translate: 0 var(--dy, 0px); scale: 1.03; box-shadow: 0 12px 28px rgba(58, 54, 48, .24); }
+body.drag-on, body.drag-on * { cursor: grabbing !important; -webkit-user-select: none; user-select: none; }
+.stack-tip { text-align: center; margin: 6px 0 0; font-size: 13px; color: var(--ink-muted); }
 .blk { scroll-margin-top: 84px; }
 @media (max-width: 760px) { .callout { font-size: 12.5px; line-height: 1.4; padding: 8px 10px; } }
 .callout { display: flex; gap: 10px; align-items: flex-start; max-width: 720px; background: color-mix(in srgb, var(--plate-green) 16%, var(--surface)); border: 1px solid color-mix(in srgb, var(--plate-green) 50%, var(--line)); border-radius: 12px; padding: 9px 12px; margin: 10px 0 14px; font-size: 13.5px; line-height: 1.45; }
@@ -51,6 +56,13 @@
 .blk { background: color-mix(in srgb, var(--c) 13%, var(--surface)); border: 1px solid color-mix(in srgb, var(--c) 55%, var(--line)); border-left: 8px solid var(--cd); border-radius: 18px; padding: 18px 18px 16px; box-shadow: 0 2px 10px rgba(58,54,48,.07); }
 .wk-head { display: flex; gap: 10px; align-items: flex-end; margin-bottom: 14px; }
 .wk-head .nmf { flex: 1; min-width: 0; display: grid; gap: 6px; }
+.tagrow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pc { display: flex; gap: 2px; }
+.pc button { width: 30px; height: 30px; display: grid; place-items: center; border: 0; background: none; padding: 0; cursor: pointer; border-radius: 50%; }
+.pc button span { width: 18px; height: 18px; border-radius: 50%; background: var(--plate-c); box-shadow: inset 0 0 0 2px var(--plate-d); }
+.pc button[aria-checked="true"] span { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--plate-d); }
+.pc button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.wk-head label.nm2 { display: grid; gap: 6px; }
 .badge { justify-self: start; background: var(--c); color: var(--ink); font-size: 12.5px; font-weight: 800; border-radius: 999px; padding: 3px 11px; }
 .cap { font-size: 12.5px; font-weight: 700; color: var(--muted); }
 .nmi { position: relative; }
@@ -160,6 +172,7 @@ details.how summary { cursor: pointer; font-weight: 700; }
 <h1>Workout builder</h1>
 <p class="lead" style="margin-bottom:0">Build here, then tap <b>Load workouts</b> on your watch.</p>
 <nav class="stack" id="stack" aria-label="Your workouts"></nav>
+<p class="stack-tip">Tip: hold a plate or an exercise and drag it to change the order.</p>
 <div class="callout" role="note"><span class="ic" aria-hidden="true">i</span><p><b>Free for everyone.</b> Small tweaks, like a weight or a rep, are quicker on your watch.</p></div>
 <div class="builder" id="app">
   <div class="bar">
@@ -291,10 +304,13 @@ details.how summary { cursor: pointer; font-weight: 700; }
   function render() {
     document.querySelectorAll("[data-unit]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.unit === st.unit)));
     const u = st.unit === "lb" ? "lbs" : "kg";
-    const COL = ["green", "blue", "yellow", "red"];
-    $("wks").innerHTML = st.w.map((w, wi) => '<section class="wk blk" id="wk-' + (wi + 1) + '" data-w="' + wi + '" style="--c:var(--plate-' + COL[wi % 4] + ');--cd:var(--plate-' + COL[wi % 4] + '-deep)">' +
-      '<div class="wk-head"><label class="nmf"><span class="badge">Workout ' + (wi + 1) + '</span><span class="cap">Workout name (shown on your watch, max 20 characters)</span>' +
-      '<span class="nmi"><input maxlength="20" value="' + esc(w.n) + '" data-f="n"></span></label>' +
+    const COL = COLS;
+    st.w.forEach((w, i) => { if (!COLS.includes(w.c)) w.c = COLS[i % 4]; });   // the colour belongs to the workout; new ones start in stack order
+    $("wks").innerHTML = st.w.map((w, wi) => '<section class="wk blk" id="wk-' + (wi + 1) + '" data-w="' + wi + '" style="--c:var(--plate-' + w.c + ');--cd:var(--plate-' + w.c + '-deep)">' +
+      '<div class="wk-head"><div class="nmf"><span class="tagrow"><span class="badge">Workout ' + (wi + 1) + '</span>' +
+      '<span class="pc" role="radiogroup" aria-label="Plate colour">' + COL.map(c => '<button type="button" role="radio" data-a="col" data-c="' + c + '" aria-checked="' + (w.c === c) + '" aria-label="' + PNAME[c] + '" title="' + PNAME[c] + '" style="--plate-c:var(--plate-' + c + ');--plate-d:var(--plate-' + c + '-deep)"><span></span></button>').join("") + '</span></span>' +
+      '<label class="nm2"><span class="cap">Workout name (shown on your watch, max 20 characters)</span>' +
+      '<span class="nmi"><input maxlength="20" value="' + esc(w.n) + '" data-f="n"></span></label></div>' +
       '<button type="button" class="ib" data-a="delwk" title="Delete workout" aria-label="Delete workout">✕</button></div>' +
       (w.x.length ? "" : '<p class="note" style="margin:0">No exercises yet.</p>') +
       '<div class="rows">' + w.x.map((e, xi) => {
@@ -345,12 +361,13 @@ details.how summary { cursor: pointer; font-weight: 700; }
     return msgs.join(" ");
   }
 
+  const PNAME = { green: "Moss", blue: "Dove blue", yellow: "Mustard", red: "Clay" };
   const COLS = ["green", "blue", "yellow", "red"], SHIFT = [-6, 5, -2, 7];   // px: the plates lie a little off-centre, like a real stack
   // rough time: 15 min warm-up, per set 30 s work + 90 s rest (the watch's default rest), 1 min per exercise to set up; in steps of 15 min
   const mins = w => { const sets = once(w.x).reduce((t, e) => t + e.s, 0), m = 15 + sets * 2 + once(w.x).length; return Math.max(15, Math.round(m / 15) * 15); };
   function stack() {
     $("stack").innerHTML = st.w.map((w, wi) => { const n = w.x.length;
-      return '<a href="#wk-' + (wi + 1) + '" style="--c:var(--plate-' + COLS[wi % 4] + ');--cd:var(--plate-' + COLS[wi % 4] + '-deep);width:94%;transform:translateX(' + SHIFT[wi % 4] + 'px)">' +
+      return '<a href="#wk-' + (wi + 1) + '" style="--c:var(--plate-' + w.c + ');--cd:var(--plate-' + w.c + '-deep);width:94%;transform:translateX(' + SHIFT[wi % 4] + 'px)">' +
         '<span class="n">' + esc(clean(w.n, 20) || "Workout " + (wi + 1)) + '</span><span class="k">' + n + (n === 1 ? " exercise" : " exercises") + (n ? " · ±" + mins(w) + " min" : "") + '</span></a>'; }).join("") +
       (st.w.length < 10 ? '<button type="button" id="stackAdd">+ Add workout</button>' : '');
   }
@@ -399,6 +416,7 @@ details.how summary { cursor: pointer; font-weight: 700; }
     if (!b) { const rh = ev.target.closest(".rh"); if (!rh || ev.target.closest("select")) return; b = rh.querySelector(".chev"); }
     const wi = +b.closest("[data-w]").dataset.w, w = st.w[wi], row = b.closest("[data-x]"), xi = row ? +row.dataset.x : -1, a = b.dataset.a;
     addMsg = null;
+    if (a === "col") { w.c = b.dataset.c; render(); const nb = document.querySelector('[data-w="' + wi + '"] [data-c="' + w.c + '"]'); if (nb) nb.focus(); return; }
     if (a === "delwk") { if (confirm("Delete " + (w.n || "this workout") + "?")) st.w.splice(wi, 1); }
     else if (a === "del") w.x.splice(xi, 1);
     else if (a === "up" && xi > 0) [w.x[xi - 1], w.x[xi]] = [w.x[xi], w.x[xi - 1]];
@@ -427,6 +445,64 @@ details.how summary { cursor: pointer; font-weight: 700; }
     if (!ev.target.closest("#stackAdd")) return;
     $("addWk").click();
     const sec = document.getElementById("wk-" + st.w.length); if (sec) { sec.scrollIntoView({ behavior: "smooth" }); sec.querySelector("[data-f=n]").focus({ preventScroll: true }); }
+  });
+  // hold (touch: about half a second, mouse: a quarter) and drag to reorder
+  let swallow = 0, dragging = null;
+  addEventListener("click", e => { if (Date.now() < swallow) { e.preventDefault(); e.stopPropagation(); } }, true);
+  document.addEventListener("touchmove", e => { if (dragging) e.preventDefault(); }, { passive: false });
+  function longDrag(box, itemSel, ok, drop) {
+    let timer = 0;
+    box.addEventListener("dragstart", e => { if (e.target.closest && e.target.closest(itemSel)) e.preventDefault(); });   // links are draggable by default
+    box.addEventListener("contextmenu", e => { if ((timer || dragging) && e.target.closest(itemSel)) e.preventDefault(); });
+    box.addEventListener("pointerdown", ev => {
+      if (ev.button > 0 || dragging) return;
+      const it = ev.target.closest(itemSel);
+      if (!it || !box.contains(it) || !ok(ev)) return;
+      const x0 = ev.clientX, y0 = ev.clientY, id = ev.pointerId;
+      const quit = () => { clearTimeout(timer); timer = 0; removeEventListener("pointermove", wait); removeEventListener("pointerup", quit); removeEventListener("pointercancel", quit); };
+      const wait = e => { if (e.pointerId === id && Math.hypot(e.clientX - x0, e.clientY - y0) > 8) quit(); };
+      addEventListener("pointermove", wait); addEventListener("pointerup", quit); addEventListener("pointercancel", quit);
+      timer = setTimeout(() => { quit(); begin(it, id, y0); }, ev.pointerType === "mouse" ? 250 : 450);
+    });
+    const items = it => [...it.parentNode.children].filter(c => c.matches(itemSel));
+    function begin(it, id, y) {
+      if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+      dragging = { it, id, y, from: items(it).indexOf(it), top: it.getBoundingClientRect().top };
+      it.classList.add("dragging"); document.body.classList.add("drag-on");
+      if (navigator.vibrate) navigator.vibrate(12);
+      addEventListener("pointermove", move, { passive: false }); addEventListener("pointerup", end); addEventListener("pointercancel", end);
+    }
+    function move(e) {
+      const d = dragging; if (!d || e.pointerId !== d.id) return;
+      e.preventDefault();
+      const it = d.it, others = items(it).filter(c => c !== it);
+      const at = others.filter(c => { const r = c.getBoundingClientRect(); return r.top + r.height / 2 < e.clientY; }).length;
+      if (at < others.length) { if (others[at] !== it.nextElementSibling) it.parentNode.insertBefore(it, others[at]); }
+      else if (others.length) { const last = others[others.length - 1]; if (last.nextElementSibling !== it) it.parentNode.insertBefore(it, last.nextElementSibling); }
+      it.style.setProperty("--dy", "0px");
+      const nat = it.getBoundingClientRect().top;
+      it.style.setProperty("--dy", (e.clientY - d.y - (nat - d.top)) + "px");
+      const r = it.getBoundingClientRect();   // keep it in view: scroll near the screen edges
+      if (r.top < 40) scrollBy(0, -12); else if (r.bottom > innerHeight - 40) scrollBy(0, 12);
+    }
+    function end(e) {
+      const d = dragging; if (!d || e.pointerId !== d.id) return;
+      removeEventListener("pointermove", move); removeEventListener("pointerup", end); removeEventListener("pointercancel", end);
+      d.it.classList.remove("dragging"); d.it.style.removeProperty("--dy"); document.body.classList.remove("drag-on");
+      dragging = null; swallow = Date.now() + 400;
+      const to = items(d.it).indexOf(d.it);
+      drop(d.from, to, d.it);
+    }
+  }
+  const noField = ev => !ev.target.closest("input, textarea") && !(ev.pointerType === "mouse" && ev.target.closest("select"));
+  longDrag($("stack"), "a", noField, (from, to) => {
+    if (from !== to) { const [w] = st.w.splice(from, 1); st.w.splice(to, 0, w); ownW = -1; addMsg = null; }
+    render();
+  });
+  longDrag($("wks"), ".row", ev => noField(ev) && !!ev.target.closest(".rh"), (from, to, it) => {
+    const w = st.w[+it.closest("[data-w]").dataset.w];
+    if (from !== to) { const [e] = w.x.splice(from, 1); w.x.splice(to, 0, e); }
+    render();
   });
   $("reset").addEventListener("click", () => { if (confirm("Start over with the starter workouts?")) { st = starter(); render(); } });
   $("copy").addEventListener("click", async () => {
