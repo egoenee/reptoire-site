@@ -48,10 +48,16 @@
     <img src="img/gym-1440.jpg" srcset="img/gym-960.jpg 960w, img/gym-1440.jpg 1440w" sizes="100vw" alt="An athlete in a warm, sunlit gym checks the Garmin on their wrist, next to a loaded barbell." width="1440" height="720" fetchpriority="high">
   </picture>
   <div class="hh-shade" aria-hidden="true"></div>
-  <div class="hh-trio" role="img" aria-label="Three RepToire screens on the watch: the start screen, Back squat 3×8 at 40 kg ticked off, and New PR! Added to your RepToire.">
-    <div class="glass side"><picture><source type="image/webp" srcset="img/ws-home.webp"><img src="img/ws-home.png" alt="" width="640" height="640"></picture></div>
-    <div class="glass main"><picture><source type="image/webp" srcset="img/ws-workout.webp"><img src="img/ws-workout.png" alt="" width="640" height="640"></picture></div>
-    <div class="glass side"><picture><source type="image/webp" srcset="img/ws-pr.webp"><img src="img/ws-pr.png" alt="" width="640" height="640"></picture></div>
+  <div class="hh-trio" id="trio" role="img" aria-label="RepToire screens on the watch: the start screen, Back squat 3×8 at 40 kg, New PR!, Reps left?, progress per exercise and the logbook.">
+    <div class="glass side" data-s="home"><picture><source type="image/webp" srcset="img/ws-home.webp"><img src="img/ws-home.png" alt="" width="640" height="640" decoding="async"></picture></div>
+    <div class="glass main" data-s="workout"><picture><source type="image/webp" srcset="img/ws-workout.webp"><img src="img/ws-workout.png" alt="" width="640" height="640" decoding="async"></picture></div>
+    <div class="glass side" data-s="pr"><picture><source type="image/webp" srcset="img/ws-pr.webp"><img src="img/ws-pr.png" alt="" width="640" height="640" decoding="async"></picture></div>
+    <div class="glass " data-s="rir"><picture><source type="image/webp" srcset="img/ws-rir.webp"><img src="img/ws-rir.png" alt="" width="640" height="640" loading="lazy" decoding="async"></picture></div>
+    <div class="glass " data-s="progress"><picture><source type="image/webp" srcset="img/ws-progress.webp"><img src="img/ws-progress.png" alt="" width="640" height="640" loading="lazy" decoding="async"></picture></div>
+    <div class="glass " data-s="logbook"><picture><source type="image/webp" srcset="img/ws-logbook.webp"><img src="img/ws-logbook.png" alt="" width="640" height="640" loading="lazy" decoding="async"></picture></div>
+  </div>
+  <div class="hh-switch" id="trio-switch" role="group" aria-label="Show screens for" hidden>
+    <button type="button" aria-pressed="true" data-p="garmin">Garmin</button><button type="button" aria-pressed="false" data-p="watch">Apple Watch</button><button type="button" aria-pressed="false" data-p="iphone">iPhone</button>
   </div>
   <div class="wrap hh-text">
     <p class="hh-kicker">RepToire™ · Gym &amp; Strength Workout Tracker for Garmin</p>
@@ -184,5 +190,39 @@
     <p class="tm">Garmin and Connect IQ are trademarks of Garmin Ltd. Strava is a trademark of Strava, Inc. RepToire is not affiliated with Garmin or Strava.</p>
   </div>
 </footer>
+<script>
+/* hero carousel: the smoked-glass screens rotate every 3 s (static with reduced motion) */
+(function () {
+  var trio = document.getElementById('trio'); if (!trio) return;
+  var SETS = { garmin: ['home', 'workout', 'pr', 'rir', 'progress', 'logbook'] };
+  SETS.watch = SETS.garmin; SETS.iphone = SETS.garmin;   /* placeholders until the iOS screens are in */
+  var all = Array.prototype.slice.call(trio.querySelectorAll('.glass'));
+  var byName = {}; all.forEach(function (el) { byName[el.dataset.s] = el; });
+  var list = SETS.garmin, i = 0, timer = null;
+  trio.classList.add('carousel');
+  function place() {
+    var n = list.length;
+    all.forEach(function (el) { el.className = 'glass off'; });
+    for (var k = 0; k < n; k++) {
+      var el = byName[list[k]]; if (!el) continue;
+      var rel = (k - i + n) % n;
+      el.className = 'glass ' + (rel === 0 ? 'pos-l' : rel === 1 ? 'pos-m' : rel === 2 ? 'pos-r' : rel === n - 1 ? 'out-l' : 'out-r');
+      var img = el.querySelector('img'); if (img && rel <= 3) img.loading = 'eager';
+    }
+  }
+  function next() { i = (i + 1) % list.length; place(); }
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function start() { if (!still && !timer) timer = setInterval(next, 3000); }
+  function stop() { clearInterval(timer); timer = null; }
+  document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+  place(); start();
+  var sw = document.getElementById('trio-switch');
+  if (sw) sw.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    sw.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    list = SETS[b.dataset.p] || SETS.garmin; i = 0; place(); stop(); start();
+  });
+})();
+</script>
 </body>
 </html>

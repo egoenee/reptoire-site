@@ -254,12 +254,29 @@ footer .tm { flex-basis: 100%; font-size: 12.5px; margin: 0; }
 .glass img { width: 100%; height: 100%; }
 .glass.side { width: calc(var(--d) * .7); margin: 0 calc(var(--d) * -.07); z-index: 1; }
 .glass.main { z-index: 2; }
+/* carousel: the same three slots, screens slide through them every 3 s */
+.hh-trio.carousel { width: calc(var(--d) * 2.12); height: var(--d); display: block; }
+.hh-trio.carousel .glass { position: absolute; top: 0; left: 0; width: var(--d); margin: 0; will-change: transform, opacity;
+  transition: transform .9s cubic-bezier(.4, 0, .2, 1), opacity .7s ease; }
+.hh-trio.carousel .pos-l { transform: translateX(calc(var(--d) * -.15)) scale(.7); z-index: 1; opacity: 1; }
+.hh-trio.carousel .pos-m { transform: translateX(calc(var(--d) * .56)) scale(1); z-index: 2; opacity: 1; }
+.hh-trio.carousel .pos-r { transform: translateX(calc(var(--d) * 1.27)) scale(.7); z-index: 1; opacity: 1; }
+.hh-trio.carousel .out-l { transform: translateX(calc(var(--d) * -.6)) scale(.5); z-index: 0; opacity: 0; }
+.hh-trio.carousel .out-r { transform: translateX(calc(var(--d) * 1.72)) scale(.5); z-index: 0; opacity: 0; }
+.hh-trio.carousel .off { opacity: 0; transform: translateX(calc(var(--d) * .56)) scale(.5); z-index: 0; }
+.hh-trio:not(.carousel) .glass:not(.side):not(.main) { display: none; }
+.hh-switch { --d: clamp(190px, 19vw, 300px); position: absolute; z-index: 2; left: max(47%, calc((100vw - min(100vw, var(--max))) / 2 + 524px)); bottom: calc(5% + var(--d) + 14px); display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(18, 16, 14, .55); backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px); }
+.hh-switch[hidden] { display: none; }
+.hh-switch button { font: var(--text-caption); color: var(--ivory); background: none; border: 0; border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+.hh-switch button[aria-pressed="true"] { background: rgba(239, 231, 214, .18); }
+@media (prefers-reduced-motion: reduce) { .hh-trio.carousel .glass { transition: none; } }
 @media (max-width: 1000px) {
   .home-hero { display: block; min-height: 0; }
   .hh-photo { display: block; position: relative; aspect-ratio: 4 / 3; }
   .hh-photo img { object-position: 82% 30%; }
   .hh-shade { display: none; }
   .hh-trio { --d: min(40vw, 280px); position: relative; left: auto; right: auto; bottom: auto; justify-content: center; margin: calc(var(--d) * -.55) auto 0; }
+  .hh-switch { position: relative; left: auto; bottom: auto; width: fit-content; margin: 12px auto 0; }
   .hh-text { padding-top: 28px; padding-bottom: 44px; }
 }
 
