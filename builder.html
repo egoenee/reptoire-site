@@ -95,6 +95,12 @@ body.drag-on, body.drag-on * { cursor: grabbing !important; -webkit-user-select:
 .builder .row input.w { width: 4.6em; }
 .row .unit { margin-left: 6px; }
 .row .tgw { display: flex; align-items: center; height: 38px; }
+.row .lad { display: grid; gap: 6px; }
+.row .lr { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
+.row .lr .ln { flex: none; width: 5.6em; font-size: 12.5px; font-weight: 700; }
+.builder .row .lr input[type=number] { width: 3.4em; text-align: center; }
+.builder .row .eg select { width: 100%; max-width: 13em; }
+.builder .row input:disabled { opacity: .6; }
 .row .acts { display: flex; gap: 8px; align-items: center; }
 .row .acts .rm { margin-left: auto; border: 0; background: none; color: var(--plate-red-deep); font: inherit; font-size: 14px; font-weight: 700; padding: 8px 4px; cursor: pointer; }
 @media (max-width: 560px) { .blk { padding: 12px; } }
@@ -173,7 +179,7 @@ details.how summary { cursor: pointer; font-weight: 700; }
 <p class="lead" style="margin-bottom:0">Build here, then tap <b>Load workouts</b> on your watch.</p>
 <nav class="stack" id="stack" aria-label="Your workouts"></nav>
 <p class="stack-tip">Tip: hold a plate or an exercise and drag it to change the order.</p>
-<div class="callout" role="note"><span class="ic" aria-hidden="true">i</span><p><b>Free for everyone.</b> Small tweaks, like a weight or a rep, are quicker on your watch.</p></div>
+<div class="callout" role="note"><span class="ic" aria-hidden="true">i</span><p><b>Free for everyone.</b> Small tweaks, like a weight or a rep, are quicker on your watch. Got an iPhone? The RepToire iPhone app does this for you and keeps your watch and phone in step.</p></div>
 <div class="builder" id="app">
   <div class="bar">
     <span>Weights in</span>
@@ -191,7 +197,7 @@ details.how summary { cursor: pointer; font-weight: 700; }
       <li>Open RepToire on your watch with your phone nearby and confirm: your watch asks before it replaces your workouts. Your watch doesn't need to be on when you send.</li>
     </ol>
     <div class="bar"><span class="lcwrap"><input id="lc" class="lc" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="8" placeholder="K7M2QX" aria-label="Pair code"><span class="lcb" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></span></span><button type="button" class="pill primary" id="send">Send to watch</button></div>
-    <div class="keep" role="note"><span class="ic" aria-hidden="true">!</span><p><b>This replaces all workouts on your watch.</b> What your watch knows per exercise stays: records (1RM to 10RM), progress and history. A weight you fill in here becomes the new weight; an empty weight keeps the current one. An exercise you typed yourself is matched by its name.</p></div>
+    <div class="keep" role="note"><span class="ic" aria-hidden="true">!</span><p><b>This replaces all workouts on your watch.</b> What your watch knows per exercise stays: records (1RM to 10RM), progress and history. A weight you fill in here becomes the new weight; an empty weight keeps the current one. The same goes for the pyramid, the ladder, the rest timer and the two steps: <b>keep</b> leaves what your watch has. An exercise you typed yourself is matched by its name.</p></div>
     <p class="note" id="sent" role="status"></p>
     <p class="err" id="warn" role="status"></p>
     <p class="note">The workouts wait on our server until your watch picks them up, and are then deleted (or after 7 days if it never does). Garmin Connect and Bluetooth on your phone are needed, like for Strava.</p>
@@ -207,6 +213,8 @@ details.how summary { cursor: pointer; font-weight: 700; }
     </details>
     <details class="how"><summary>How progression works</summary>
     <p class="note"><b>Progressive overload</b> on: RepToire adds a rep each time you complete all sets, up to the top of your rep range, then raises the weight and starts again at the bottom. Miss it twice in a row and it steps back once. One rep number (e.g. 5 to 5) means: same reps, more weight. Off: the same reps and weight every time. Progressive overload works with Plus+; in Basic the watch keeps your numbers as they are.</p></details>
+    <details class="how"><summary>Pyramid, ladder, rest timer and steps</summary>
+    <p class="note"><b>Pyramid</b>: <b>Up</b> builds up to your top set (80 · 90 · 100 kg), <b>Down</b> starts with it, in steps of 2 × the weight step; <b>Off: same weight</b> gives every set the top set's weight. <b>Custom</b>: every set its own weight and reps; the heaviest set is your top set, and progressive overload moves the whole ladder along. <b>Rest timer</b>: a rest time for this exercise alone, or <b>Standard</b> for the rest timer of your watch. <b>Weight step</b>: the smallest change your equipment allows; plus and minus on your watch go by it. <b>Progression adds</b>: how much weight is added when you move up, in whole weight steps. Leave any of them on <b>keep</b> and your watch keeps what it has. They need the newest RepToire on your watch; an older version loads the rest and skips these.</p></details>
     <p class="note">New workouts replace the ones on your watch. Your levels, weights and history stay; an empty weight keeps the weight the watch already has. If a workout is in progress, RepToire loads them after you finish it. Works with RepToire from the Connect IQ Store.</p>
   </div>
 
@@ -220,7 +228,7 @@ details.how summary { cursor: pointer; font-weight: 700; }
 </div>
 <a class="gosend" id="gosend" href="#sendbox" hidden>Send to watch ↓</a>
 
-<script src="builder-catalog.js?v=1"></script>
+<script src="builder-catalog.js?v=2"></script>
 <script>
 (function () {
   const CAT = window.GG_CATALOG, BY = {}, KIND = ["", " each", " extra", " assist"];
@@ -244,6 +252,104 @@ details.how summary { cursor: pointer; font-weight: 700; }
   // weight as typed → number, "" (empty: keep the watch's weight) or null (not valid: left out of the code)
   const okW = v => { const t = String(v == null ? "" : v).replace(",", ".").trim(); if (!t) return ""; const n = +t; return isNaN(n) || n < 0 || n > 1100 ? null : n; };
 
+  // ---- per set, as on the watch: pyramid, ladder, rest timer and the two steps (GG1 fields 8 to 11) ----
+  // Every one of them can stay empty ("keep"): the watch then keeps what it has, as with the weight.
+  const LB = 2.20462, lbs = () => st.unit === "lb";
+  const fmt = n => String(Math.round(n * 100) / 100), fmt4 = n => String(Math.round(n * 10000) / 10000);
+  // a step as typed → number, "" (empty: keep) or null (not valid): 0.5 to 20 kg, 0.25 to 45 lbs
+  const okStep = v => { const t = String(v == null ? "" : v).replace(",", ".").trim(); if (!t) return ""; const n = +t; return isNaN(n) || n < (lbs() ? 0.25 : 0.5) || n > (lbs() ? 45 : 20) ? null : n; };
+  const stepNum = v => { const n = okStep(v); return typeof n === "number" ? fmt4(n) : ""; };
+  // the step the watch starts an exercise with, in the builder's unit (lbs: a round lb step, as on the watch)
+  const stdStep = e => { const kg = (e.id && BY[e.id] && BY[e.id].st) || 2.5; if (!lbs()) return kg; const lb = Math.round(kg * LB / 2.5) * 2.5; return lb < 1 ? 0.5 : lb; };
+  const stepOf = e => { const n = okStep(e.ws); return typeof n === "number" ? n : stdStep(e); };
+  const assist = e => kindOf(e) === 3;   // assisted: the weight is the help, so "lighter" is more help
+  // rest timer as chosen → 0 (Standard), 15 to 600 seconds, or "" (keep)
+  const okRest = v => { if (String(v) === "0") return 0; const n = parseInt(v, 10); return !isNaN(n) && n >= 15 && n <= 600 ? n : ""; };
+  const mmss = n => Math.floor(n / 60) + ":" + String(n % 60).padStart(2, "0");
+  // an own ladder: a row per set with its weight and reps; a new set copies the last row
+  function ladFit(e) {
+    if (!Array.isArray(e.lad)) e.lad = [];
+    while (e.lad.length < e.s) { const l = e.lad[e.lad.length - 1]; e.lad.push(l ? { w: l.w, r: l.r } : { w: e.w, r: e.lo }); }
+    e.lad.length = e.s;
+    return e.lad;
+  }
+  // its top set: the last row at the heaviest weight (assisted: the least help); a row without a weight counts as the top weight
+  function ladTop(e) {
+    const ws = ladFit(e).map(r => okW(r.w)), nums = ws.filter(v => typeof v === "number");
+    const top = nums.length ? (assist(e) ? Math.min(...nums) : Math.max(...nums)) : null;
+    let ti = e.s - 1;
+    for (let i = e.s - 1; i >= 0; i--) if (typeof ws[i] !== "number" || Math.abs(ws[i] - top) < 0.005) { ti = i; break; }
+    return { ws, top, ti };
+  }
+  // with an own ladder the exercise's weight and reps are those of its top set
+  function ownSync(e) {
+    if (e.py !== "own" || e.s < 2) return;
+    const t = ladTop(e);
+    e.lo = e.lad[t.ti].r; if (e.hi < e.lo) e.hi = e.lo;
+    if (t.top !== null) e.w = String(t.top);
+  }
+  // per set how much lighter than the top set (k) and the reps difference with it (r); null = none
+  function ladDiffs(e) {
+    const n = e.s;
+    if (n < 2) return null;
+    if (e.py === "up" || e.py === "down") {   // as the watch's Pyramid: steps of 2 × the weight step, never below 0
+      const s2 = 2 * stepOf(e), w = okW(e.w), cap = typeof w === "number" && !assist(e) ? w : 1100;
+      return { k: Array.from({ length: n }, (_, i) => Math.min(cap, (e.py === "up" ? n - 1 - i : i) * s2)), r: null };
+    }
+    if (e.py === "own") {
+      const t = ladTop(e), k = t.ws.map(v => typeof v === "number" && t.top !== null ? Math.abs(v - t.top) : 0), r = e.lad.map(x => x.r - e.lad[t.ti].r);
+      return { k: k.some(d => d > 0.005) ? k : null, r: r.some(d => d) ? r : null };
+    }
+    return null;
+  }
+  // GG1 field 8: "" = keep, "0" = every set the same, else "kg ladder" or "kg ladder;reps ladder"
+  function ladCode(e) {
+    if (e.s < 2 || !e.py) return "";
+    if (e.py === "raw") return e.raw8 || "";
+    if (e.py === "off") return "0";
+    const d = ladDiffs(e);
+    if (!d || (!d.k && !d.r)) return "0";
+    return (d.k ? d.k.map(fmt).join("_") : "") + (d.r ? ";" + d.r.join("_") : "");
+  }
+  // what the sets look like: "80 · 90 · 100 kg", with the reps when they differ; without a weight "top −20 · top −10 · top"
+  function ladText(e) {
+    const d = ladDiffs(e); if (!d) return "";
+    const w = okW(e.w), n = e.s, k = d.k || Array(n).fill(0), r = d.r || Array(n).fill(0), sg = assist(e) ? 1 : -1;
+    const one = i => (typeof w === "number" ? fmt(Math.max(0, w + sg * k[i])) : (k[i] ? "top " + (sg < 0 ? "−" : "+") + fmt(k[i]) : "top")) + (d.r ? " × " + Math.max(1, e.lo + r[i]) : "");
+    return Array.from({ length: n }, (_, i) => one(i)).join(" · ") + " " + UNIT() + KIND[kindOf(e)];
+  }
+  // switching to an own ladder: start from what the sets were (a pyramid's weights, else every set the same)
+  function ownStart(e, was) {
+    if (was !== "up" && was !== "down" && Array.isArray(e.lad) && e.lad.length) { e.py = "own"; ladFit(e); return; }
+    e.py = was; const d = ladDiffs(e), w = okW(e.w); e.py = "own";
+    e.lad = Array.from({ length: e.s }, (_, i) => ({ w: typeof w === "number" ? fmt(d ? (assist(e) ? w + d.k[i] : Math.max(0, w - d.k[i])) : w) : e.w, r: e.lo }));
+  }
+  // a ladder from a pasted code: shown as Off, Up, Down or an own ladder where that can be done; else it stays as it came
+  function ladRead(e) {
+    const raw = e.raw8 || "";
+    if (raw === "0") { e.py = "off"; delete e.raw8; return; }
+    const p = raw.split(";"), nums = (t, int) => t ? t.split("_").map(v => int ? parseInt(v, 10) : +v) : null;
+    if (p.length > 2) return;
+    let k = nums(p[0], false), r = nums(p[1], true);
+    if ((k && (k.length > 10 || k.some(v => isNaN(v) || v < 0 || v > 1100))) || (r && (r.length > 10 || r.some(v => isNaN(v) || v < -50 || v > 50)))) return;
+    const n = e.s, fit = a => { a = a.slice(0, n); while (a.length < n) a.push(a[a.length - 1]); return a; };
+    k = fit(k && k.length ? k : [0]); r = fit(r && r.length ? r : [0]);
+    const mn = Math.min(...k); k = k.map(v => v - mn);   // the top set has 0
+    let ti = n - 1; for (let i = n - 1; i >= 0; i--) if (k[i] < 0.005) { ti = i; break; }
+    r = r.map(v => v - r[ti]);
+    const s2 = 2 * stepOf(e), same = r.every(v => !v), is = m => same && k.every((v, i) => Math.abs(v - (m === "up" ? n - 1 - i : i) * s2) < 0.005);
+    if (n > 1 && is("up")) { e.py = "up"; delete e.raw8; return; }
+    if (n > 1 && is("down")) { e.py = "down"; delete e.raw8; return; }
+    const w = okW(e.w);
+    if (n < 2 || typeof w !== "number") return;   // no top weight in the code: kept as it came
+    e.py = "own"; delete e.raw8;
+    e.lad = k.map((v, i) => ({ w: fmt(assist(e) ? w + v : Math.max(0, w - v)), r: Math.max(1, e.lo + r[i]) }));
+  }
+  const PY = [["", "keep"], ["off", "Off: same weight"], ["up", "Up"], ["down", "Down"], ["own", "Custom"]];
+  const pyOptions = e => (e.py === "raw" ? [["raw", "Ladder from the code"]] : []).concat(PY).map(o => '<option value="' + o[0] + '"' + ((e.py || "") === o[0] ? " selected" : "") + '>' + o[1] + '</option>').join("");
+  const restOptions = e => { const v = okRest(e.rt); let h = '<option value=""' + (v === "" ? " selected" : "") + '>keep</option><option value="0"' + (v === 0 ? " selected" : "") + '>Standard</option>';
+    for (let n = 15; n <= 600; n += 15) h += '<option value="' + n + '"' + (v === n ? " selected" : "") + '>' + mmss(n) + '</option>'; return h; };
+
   // one exercise once per workout (as on the watch): its key is the list id, or the own name in lower case
   // (an own exercise typed with a list name counts as that list exercise)
   const exKey = e => { if (e.id) return e.id; const n = clean(e.cn, 24).toLowerCase(), c = CAT.ex.find(x => x.n.toLowerCase() === n); return c ? c.id : "~" + n; };
@@ -254,16 +360,21 @@ details.how summary { cursor: pointer; font-weight: 700; }
   const UNIT = () => st.unit === "lb" ? "lbs" : "kg";
   const kindOf = e => (e.id && BY[e.id] ? BY[e.id].k : 0) || 0;
   const sumText = e => { const po = e.po !== false, wt = okW(e.w);
-    return e.s + " × " + (po && e.lo !== e.hi ? e.lo + "–" + e.hi : e.lo) + " · " + (wt === "" ? "keep weight" : wt === null ? "check the weight" : wt + " " + UNIT() + KIND[kindOf(e)]); };
+    return e.s + " × " + (po && e.lo !== e.hi ? e.lo + "–" + e.hi : e.lo) + " · " + (wt === "" ? "keep weight" : wt === null ? "check the weight" : wt + " " + UNIT() + KIND[kindOf(e)]) +
+      (e.s > 1 && e.py === "up" ? " · pyramid up" : e.s > 1 && e.py === "down" ? " · pyramid down" : e.s > 1 && (e.py === "own" || e.py === "raw") ? " · ladder" : "") + (okRest(e.rt) ? " · rest " + mmss(okRest(e.rt)) : ""); };
   const SVG_UP = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>';
   const SVG_CHEV = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';   // [workout index, text]: "Already in this workout" under that workout's Add row
 
   function encode() {
     return "GG1 " + st.unit + "|" + st.w.filter(w => w.x.length).map(w =>
       (clean(w.n, 20) || "Workout") + ":" + once(w.x).map(e => {
+        ownSync(e);
         const po = e.po !== false, reps = !po || e.lo === e.hi ? e.lo : e.lo + "-" + e.hi;
         const wt = okW(e.w);
-        return (e.id || "~" + clean(e.cn, 24)) + "/" + e.s + "/" + reps + "/" + (wt === null ? "" : wt) + "/" + (po ? 1 : 0);
+        // fields 6 and 7 (key lift, this workout only) are not the builder's; 8 to 11: ladder, rest, weight step, progression step
+        const f = [e.id || "~" + clean(e.cn, 24), e.s, reps, wt === null ? "" : wt, po ? 1 : 0, "", "", ladCode(e), okRest(e.rt), stepNum(e.ws), po ? stepNum(e.ps) : ""];
+        while (f.length > 5 && f[f.length - 1] === "") f.pop();   // a watch from before reads the first five and skips the rest
+        return f.join("/");
       }).join(",")).join("|");
   }
 
@@ -279,6 +390,12 @@ details.how summary { cursor: pointer; font-weight: 700; }
         const f = it.split("/"), r = (f[2] || "").split("-");
         const e = { s: num(f[1], 1, 10, 3), lo: num(r[0], 1, 50, 8), hi: num(r[1] || r[0], 1, 50, 8), w: f[3] || "", po: f[4] !== "0" };
         if (f[0][0] === "~") { e.id = null; e.cn = f[0].slice(1); } else if (BY[f[0]]) { e.id = f[0]; } else throw new Error("Unknown exercise code " + f[0] + ".");
+        if (f[6] !== "1") {   // not for "this workout only"
+          if (f[7]) { e.py = "raw"; e.raw8 = f[7]; }
+          if (f[8] && okRest(f[8]) !== "") e.rt = String(okRest(f[8]));
+          if (f[9] && !isNaN(+f[9])) e.ws = f[9];
+          if (f[10] && !isNaN(+f[10])) e.ps = f[10];
+        }
         if (w.x.some(o => exKey(o) === exKey(e))) out.dropped.push((e.id ? BY[e.id].n : e.cn) + " (" + w.n + ")");   // twice in one workout: keep the first
         else w.x.push(e);
       }
@@ -314,7 +431,8 @@ details.how summary { cursor: pointer; font-weight: 700; }
       '<button type="button" class="ib" data-a="delwk" title="Delete workout" aria-label="Delete workout">✕</button></div>' +
       (w.x.length ? "" : '<p class="note" style="margin:0">No exercises yet.</p>') +
       '<div class="rows">' + w.x.map((e, xi) => {
-        const c = e.id ? BY[e.id] : null, k = c ? c.k : 0, open = e === openE, po = e.po !== false;
+        ownSync(e);
+        const c = e.id ? BY[e.id] : null, k = c ? c.k : 0, open = e === openE, po = e.po !== false, own = e.py === "own" && e.s > 1, lt = own ? ladTop(e) : null, tsr = own && ladDiffs(e).r ? "Top set reps" : "Reps";   // own reps per set: the number is the top set's (as on the watch)
         return '<div class="row' + (open ? " open" : "") + '" data-x="' + xi + '">' +
           '<div class="rh"><span class="no" aria-hidden="true">' + (xi + 1) + '</span>' +
           '<span class="nm"><select class="t" data-a="swap" aria-label="Exercise ' + (xi + 1) + ' (choose another)">' + swapOptions(w, e) + '</select>' +
@@ -324,10 +442,20 @@ details.how summary { cursor: pointer; font-weight: 700; }
           (open ? '<div class="ed"><p class="cat">' + (c ? "Category: " + c.g : "Own exercise (no category)") + '</p><div class="eg">' +
             '<label class="fl"><span>Sets</span><span class="stp"><button type="button" class="ib" data-a="sdec" aria-label="Fewer sets">−</button><input type="number" min="1" max="10" value="' + e.s + '" data-f="s"><button type="button" class="ib" data-a="sinc" aria-label="More sets">+</button></span></label>' +
             (po
-              ? '<label class="fl"><span>Reps from–to</span><span class="rr"><input type="number" min="1" max="50" value="' + e.lo + '" data-f="lo" aria-label="Reps from"> – <input type="number" min="1" max="50" value="' + e.hi + '" data-f="hi" aria-label="Reps to"></span></label>'
-              : '<label class="fl"><span>Reps</span><span class="rr"><input type="number" min="1" max="50" value="' + e.lo + '" data-f="lo"></span></label>') +
-            '<label class="fl" title="Empty = keep the weight on your watch"><span>Weight</span><span><input class="w' + (okW(e.w) === null ? " bad" : "") + '" inputmode="decimal" placeholder="keep" value="' + esc(e.w) + '" data-f="w"><span class="unit">' + u + KIND[k] + '</span></span></label>' +
+              ? '<label class="fl"' + (own ? ' title="From is the reps of your top set: change it in the ladder"' : '') + '><span>' + tsr + ' from–to</span><span class="rr"><input type="number" min="1" max="50" value="' + e.lo + '" data-f="lo" aria-label="Reps from"' + (own ? " disabled" : "") + '> – <input type="number" min="1" max="50" value="' + e.hi + '" data-f="hi" aria-label="Reps to"></span></label>'
+              : '<label class="fl"' + (own ? ' title="The reps of your top set: change them in the ladder"' : '') + '><span>' + tsr + '</span><span class="rr"><input type="number" min="1" max="50" value="' + e.lo + '" data-f="lo"' + (own ? " disabled" : "") + '></span></label>') +
+            '<label class="fl" title="' + (own ? "The weight of your top set: change it in the ladder" : "Empty = keep the weight on your watch") + '"><span>' + (e.s > 1 ? "Top set weight" : "Weight") + '</span><span><input class="w' + (okW(e.w) === null ? " bad" : "") + '" inputmode="decimal" placeholder="keep" value="' + esc(e.w) + '" data-f="w"' + (own ? " disabled" : "") + '><span class="unit">' + u + KIND[k] + '</span></span></label>' +
             '<label class="fl" title="On: more reps up to the top of the range, then more weight. Off: the same reps and weight every time."><span>Progressive overload</span><span class="tgw"><input type="checkbox" role="switch" class="sw" data-f="po"' + (po ? " checked" : "") + ' aria-label="Progressive overload"></span></label></div>' +
+            '<div class="eg">' +
+            (e.s > 1 ? '<label class="fl" title="Up builds up to your top set, Down starts with it, in steps of 2 × the weight step. Off gives every set the same weight."><span>Pyramid</span><span><select data-f="py" aria-label="Pyramid">' + pyOptions(e) + '</select></span></label>' : '') +
+            '<label class="fl" title="The rest after a set of this exercise. Standard = the rest timer of your watch."><span>Rest timer</span><span><select data-f="rt" aria-label="Rest timer">' + restOptions(e) + '</select></span></label>' +
+            '<label class="fl" title="The smallest change your equipment allows: plus and minus on your watch go by it. Empty = keep the step on your watch"><span>Weight step</span><span><input class="w' + (okStep(e.ws) === null ? " bad" : "") + '" inputmode="decimal" placeholder="keep" value="' + esc(e.ws || "") + '" data-f="ws"><span class="unit">' + u + '</span></span></label>' +
+            (po ? '<label class="fl" title="How much weight is added when you move up, in whole weight steps. Empty = keep the step on your watch"><span>Progression adds</span><span><input class="w' + (okStep(e.ps) === null ? " bad" : "") + '" inputmode="decimal" placeholder="keep" value="' + esc(e.ps || "") + '" data-f="ps"><span class="unit">' + u + '</span></span></label>' : '') +
+            '</div>' +
+            (e.s > 1 && (e.py === "up" || e.py === "down") ? '<p class="cat">Your sets: ' + esc(ladText(e)) + (typeof okStep(e.ws) === "number" ? "" : " (with the step your watch starts with, " + fmt(stdStep(e)) + " " + u + ")") + '</p>' : '') +
+            (e.py === "raw" && e.s > 1 ? '<p class="cat">This exercise has a ladder from the code you pasted. It stays as it is until you choose another pyramid.</p>' : '') +
+            (own ? '<div class="lad"><p class="cat">Ladder: every set its own weight and reps. The heaviest set is your top set' + (assist(e) ? " (assisted: the least help)" : "") + '.</p>' +
+              ladFit(e).map((r, i) => '<div class="lr" data-l="' + i + '"><span class="ln">Set ' + (i + 1) + (i === lt.ti ? " · top" : "") + '</span><input class="w' + (okW(r.w) === null ? " bad" : "") + '" inputmode="decimal" placeholder="top" value="' + esc(r.w) + '" data-f="lw" aria-label="Weight of set ' + (i + 1) + '"><span class="unit">' + u + KIND[k] + '</span><span aria-hidden="true">×</span><input type="number" min="1" max="50" value="' + r.r + '" data-f="lr" aria-label="Reps of set ' + (i + 1) + '"></div>').join("") + '</div>' : '') +
             '<div class="acts"><button type="button" class="ib" data-a="up" aria-label="Move up"' + (xi ? "" : " disabled") + '>↑</button>' +
             '<button type="button" class="ib" data-a="down" aria-label="Move down"' + (xi < w.x.length - 1 ? "" : " disabled") + '>↓</button>' +
             '<button type="button" class="rm" data-a="del">Remove</button><button type="button" class="pill" data-a="tog">Done</button></div></div>' : '') +
@@ -337,7 +465,7 @@ details.how summary { cursor: pointer; font-weight: 700; }
         ? '<input placeholder="Your own exercise" maxlength="24" data-a="own" aria-label="Own exercise"><button type="button" class="pill" data-a="addown">Add</button><button type="button" class="ib" data-a="owncancel" aria-label="Cancel">✕</button>'
         : '<select data-a="pick" aria-label="Add exercise">' + options(w) + '</select><button type="button" class="own" data-a="ownopen">Own exercise</button>') + '</div>' +
       (addMsg && addMsg[0] === wi ? '<p class="note err" role="status" style="margin:.4rem 0 0">' + esc(addMsg[1]) + '</p>' : '') +
-      '<p class="note tip"><b>Weight empty</b> (keep) = the watch keeps its own weight. <b>Tip:</b> pick exercises from the list for consistent progress tracking. An own exercise is matched by its name, so a small typo starts a new one with its own history.</p></section>').join("");
+      '<p class="note tip"><b>Empty or keep</b> = the watch keeps what it has: the weight, the pyramid, the rest timer and the steps. <b>Tip:</b> pick exercises from the list for consistent progress tracking. An own exercise is matched by its name, so a small typo starts a new one with its own history.</p></section>').join("");
     $("gosend").hidden = !st.w.some(w => w.x.length) || sendSeen;
     $("addWk").disabled = st.w.length >= 10;
     out();
@@ -346,21 +474,26 @@ details.how summary { cursor: pointer; font-weight: 700; }
   // the watch keeps one level per exercise: the same exercise with other settings in another workout is overwritten
   function warnings() {
     const seen = {}, dup = [], msgs = [];
-    let bad = 0;
+    let bad = 0, badS = 0;
     for (const w of st.w) for (const e of w.x) {
       if (okW(e.w) === null) bad++;
-      const key = e.id || "~" + clean(e.cn, 24).toLowerCase(), set = [e.s, e.lo, e.po !== false ? e.hi : e.lo, okW(e.w), e.po !== false].join("/");
+      if (okStep(e.ws) === null || (e.po !== false && okStep(e.ps) === null)) badS++;
+      if (e.py === "own" && e.s > 1 && ladFit(e).some(r => okW(r.w) === null)) bad++;
+      const key = e.id || "~" + clean(e.cn, 24).toLowerCase(), set = [e.s, e.lo, e.po !== false ? e.hi : e.lo, okW(e.w), e.po !== false, ladCode(e), okRest(e.rt), stepNum(e.ws), e.po !== false ? stepNum(e.ps) : ""].join("/");
       if (seen[key] !== undefined && seen[key] !== set && !dup.includes(key)) dup.push(key);
       if (seen[key] === undefined) seen[key] = set;
     }
     const twice = st.w.filter(w => once(w.x).length < w.x.length).map(w => w.n);
     if (twice.length) msgs.push(twice.join(", ") + (twice.length > 1 ? " have" : " has") + " an exercise twice. The code keeps the first; remove the other.");
     if (bad) msgs.push("A weight is not a number from 0 to 1100: it is left out of the code (the watch keeps its own weight).");
+    if (badS) msgs.push("A step is not a number from " + (lbs() ? "0.25 to 45 lbs" : "0.5 to 20 kg") + ": it is left out of the code (the watch keeps its own step).");
+    if (encode().length > MAXCODE) msgs.push("These workouts are too long to send (" + encode().length + " of " + MAXCODE + " characters). Remove a workout or a custom ladder.");
     if (dup.length) msgs.push(dup.map(k => k[0] === "~" ? k.slice(1) : BY[k].n).join(", ") + (dup.length > 1 ? " are" : " is") +
       " in more than one workout with different settings. The watch keeps one level per exercise, so the last workout's settings count.");
     return msgs.join(" ");
   }
 
+  const MAXCODE = 6000;   // what the server takes in one code
   const PNAME = { green: "Moss", blue: "Dove blue", yellow: "Mustard", red: "Clay" };
   const COLS = ["green", "blue", "yellow", "red"], SHIFT = [-6, 5, -2, 7];   // px: the plates lie a little off-centre, like a real stack
   // rough time: 15 min warm-up, per set 30 s work + 90 s rest (the watch's default rest), 1 min per exercise to set up; in steps of 15 min
@@ -384,6 +517,16 @@ details.how summary { cursor: pointer; font-weight: 700; }
     if (f === "n") { st.w[wi].n = clean(t.value, 20); return out(); }
     const e = st.w[wi].x[+row.dataset.x];
     if (f === "po") { e.po = t.checked; return render(); }
+    if (f === "py" || f === "rt") return;   // the two lists: on change, below
+    if (f === "ws" || f === "ps") { e[f] = t.value; t.classList.toggle("bad", okStep(t.value) === null); return out(); }
+    if (f === "lw" || f === "lr") {   // a row of the own ladder; the exercise's weight and reps follow its top set
+      const r = ladFit(e)[+t.closest("[data-l]").dataset.l];
+      if (f === "lw") { r.w = t.value; t.classList.toggle("bad", okW(t.value) === null); } else r.r = num(t.value, 1, 50, r.r);
+      ownSync(e);
+      const wf = row.querySelector('[data-f="w"]'), lf = row.querySelector('[data-f="lo"]'), sm2 = row.querySelector(".sum");
+      if (wf) wf.value = e.w; if (lf) lf.value = e.lo; if (sm2) sm2.textContent = sumText(e);
+      return out();
+    }
     if (f === "w") { e.w = t.value; t.classList.toggle("bad", okW(t.value) === null); } else e[f] = num(t.value, 1, f === "s" ? 10 : 50, e[f]);
     /* while typing ("1" on the way to "10") don't touch the other field; fix the order on change */
     if ((f === "lo" || f === "hi") && e.hi < e.lo) return;
@@ -405,6 +548,16 @@ details.how summary { cursor: pointer; font-weight: 700; }
     else if (t.dataset.f === "lo" || t.dataset.f === "hi") {
       const e = st.w[+t.closest("[data-w]").dataset.w].x[+t.closest("[data-x]").dataset.x];
       if (e.hi < e.lo) { if (t.dataset.f === "lo") e.hi = e.lo; else e.lo = e.hi; }
+      render();
+    }
+    else if (["py", "rt", "ws", "ps", "lw", "lr", "s", "w"].includes(t.dataset.f)) {
+      const e = st.w[+t.closest("[data-w]").dataset.w].x[+t.closest("[data-x]").dataset.x], f = t.dataset.f;
+      if (f === "py") { const was = e.py || ""; if (t.value === "own") ownStart(e, was); else { e.py = t.value; delete e.raw8; } }
+      else if (f === "rt") e.rt = t.value;
+      else if (f === "ws" || f === "ps") {   // the progression step is a whole number of weight steps, as on the watch
+        const a = okStep(e.ws), b = okStep(e.ps);
+        if (typeof a === "number" && typeof b === "number") { let n = Math.max(1, Math.round(b / a)); while (n > 1 && n * a > (lbs() ? 45 : 20) + 0.001) n--; e.ps = fmt4(n * a); }
+      }
       render();
     }
   });
@@ -523,10 +676,11 @@ details.how summary { cursor: pointer; font-weight: 700; }
     const k = normLc($("lc").value), msg = $("sent"), b = $("send");
     if (!ABC.test(k)) { msg.className = "err"; msg.textContent = "Enter the 6-character pair code from your watch (Menu → Workouts → Load workouts)."; return $("lc").focus(); }
     if (!st.w.some(w => w.x.length)) { msg.className = "err"; msg.textContent = "Add an exercise first."; return; }
+    if (encode().length > MAXCODE) { msg.className = "err"; msg.textContent = "These workouts are too long to send. Remove a workout or a custom ladder."; return; }
     $("lc").value = k; paintLc();
     b.disabled = true; msg.className = "note"; msg.textContent = "Sending…";
     try {
-      const r = await fetch("https://gymgrow-plan.gymgrow.workers.dev/plan/send", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ c: k, p: encode() }) });
+      const r = await fetch("https://api.reptoire.app/plan/send", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ c: k, p: encode() }) });
       if (r.status === 429) { msg.className = "err"; msg.textContent = "Too many tries. Wait a minute and send again."; b.disabled = false; return; }
       if (r.status === 400 && (await r.json().catch(() => ({}))).s === "code") { msg.className = "err"; msg.textContent = "That pair code is not right or has expired. Open Load workouts on your watch for a new one."; b.disabled = false; return; }
       if (!r.ok) throw new Error(r.status);
@@ -536,6 +690,7 @@ details.how summary { cursor: pointer; font-weight: 700; }
   });
   $("loadBtn").addEventListener("click", () => {
     try { const d = decode($("load").value), dr = d.dropped; delete d.dropped; st = d; addMsg = null;
+      st.w.forEach(w => w.x.forEach(e => { if (e.py === "raw") ladRead(e); }));
       $("loadErr").textContent = dr.length ? "Loaded. Each exercise can be in a workout once, so this was left out: " + dr.join(", ") + "." : ""; render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
     catch (e) { $("loadErr").textContent = e.message; }
   });

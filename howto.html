@@ -49,6 +49,7 @@
   <a href="#overload">Progressive overload</a>
   <a href="#records">Records</a>
   <a href="#finish">Finish and Garmin Connect</a>
+  <a href="#iphone">The iPhone app</a>
   <a href="#builder">Workout builder</a>
   <a href="#strava">Strava</a>
   <a href="#progress">Progress and logbook</a>
@@ -64,12 +65,12 @@
   <li><b>Start</b> (where the app opens): the time, the RepToire logo, buttons for your <b>next workout and the one after</b> (and … for the others), and three shortcuts: the menu (list icon), Progress (chart icon) and Settings (gear icon).</li>
   <li><b>Train</b>: one exercise at a time with sets, reps and weight. Swipe up or down for the next or previous exercise.</li>
   <li><b>Finish</b>: the running activity time, how many exercises you finished, the <b>Finish</b> and <b>Menu</b> buttons, reptoire.app, and <b>Instructions</b>: swipe up for short help pages.</li>
-  <li><b>Solo</b> (until you have it): your watch code, where to buy, and <b>Check purchase</b>.</li>
+  <li><b>Solo</b> (until you have Plus+): your watch code, where to buy, and <b>Check purchase</b>.</li>
 </ul>
 <p>The small arc at the edge of the screen points at the START button: green means START starts recording, red means it pauses.</p>
 <div class="pair">
   <figure><div class="watch sm"><img src="img/w-home.png?v=7" alt="Start screen" loading="lazy"></div><figcaption>Start</figcaption></figure>
-  <figure><div class="watch sm"><img src="img/w-train.png?v=7" alt="Train screen" loading="lazy"></div><figcaption>Train</figcaption></figure>
+  <figure><div class="watch sm"><img src="img/w-train.png?v=9" alt="Train screen" loading="lazy"></div><figcaption>Train</figcaption></figure>
   <figure><div class="watch sm"><img src="img/w-finish.png?v=7" alt="Finish screen" loading="lazy"></div><figcaption>Finish</figcaption></figure>
 </div>
 
@@ -78,41 +79,49 @@
 <ul>
   <li>On the start screen, tap the <b>list icon</b> (the menu) and then <b>Workouts</b>, then tap a workout.</li>
   <li><b>Name</b>: rename it, up to 20 characters (“Leg day”, “Upper body A”). In Garmin Connect your activity is called “RepToire Leg day”.</li>
-  <li><b>+ Add exercise</b>: pick one by muscle group (Legs, Push, Pull, Arms, Core, Olympic), or <b>Custom → + New exercise</b> to type your own (up to 24 characters).</li>
-  <li><b>Move up / Move down</b>: change the order of your workouts, and so the order RepToire takes them in.</li>
+  <li><b>+ Add exercise</b>: pick one by group (Legs, Push, Pull, Arms, Core, Olympic, Conditioning), or <b>Custom → + New exercise</b> to type your own (up to 24 characters). For Sled push, Sled pull and Farmer's carry, count a length as a rep.</li>
+  <li><b>Move workout up / Move workout down</b>: change the order of your workouts, and so the order RepToire takes them in.</li>
   <li><b>Colour</b>: the colour of its button on the start screen. Tap to go through the four plate colours: green, ochre, blue and red.</li>
   <li><b>+ Add workout</b> in the Workouts list adds a third one (Plus+). <b>Delete workout</b> removes one.</li>
 </ul>
-<p>Basic has 2 workouts with up to 8 exercises each, so after the free Plus+ weeks Push gets a lock: tap it to get Plus+. Got more from the builder? Nothing is deleted: extra workouts and exercises get a lock, and <b>Make active</b> moves a workout to the top of the list.</p>
+<p>Basic has 2 workouts with up to 8 exercises each, so after the free Plus+ weeks Push gets a lock: tap it to get Plus+. Got more workouts than that? Nothing is deleted: extra workouts and exercises get a lock. The first two workouts in your list are the ones you train; in Basic their order is fixed, and when you delete one the next moves up.</p>
 
 <h2 id="exercise">Exercise settings</h2>
 <p>Tap an exercise in a workout, or tap its name during training:</p>
 <ul>
   <li><b>Exercise</b>: swap it for another one.</li>
-  <li><b>Sets</b> and <b>Reps</b>: what you plan to do.</li>
-  <li><b>Progressive overload</b> <span class="plus-tag">Plus+</span>: on or off for this exercise, and its <b>Rep range</b> (for example 6–8).</li>
-  <li><b>Weight</b> and <b>Weight step</b>: your working weight and how much is added when you move up. By default 5 kg for a barbell, 2.5 kg for machines and cables, 2 kg for dumbbells (10, 5 and 5 lb). Tap the number to type it.</li>
+  <li><b>Top set weight</b>: the weight of your heaviest set. This is your level: when it changes, every set moves along.</li>
+  <li><b>Reps</b> and <b>Sets</b> (1 to 10): what you plan to do.</li>
+  <li><b>Pyramid</b>: <b>Up</b> builds up to your top set (80 · 90 · 100 kg), <b>Down</b> starts with it (100 · 90 · 80 kg), <b>Off</b> gives every set the same weight. The watch shows what you get before you choose. <b>Custom</b> opens the Ladder. The row always names your sets as they are.</li>
+  <li><b>Ladder</b>: every set with its own weight and reps, for warm-up sets, back-off sets or anything in between. The heaviest set is your top set, wherever it stands. Once the sets have reps of their own, the reps row reads <b>Top set reps</b>: the rep range counts for your top set, and the other sets follow it, a rep more on each.</li>
+  <li><b>Rest timer</b>: a rest time for this exercise alone, or <b>Standard</b>.</li>
+  <li><b>Progressive overload</b> <span class="plus-tag">Plus+</span>: on or off for this exercise, its <b>Rep range</b> (for example 6–8) and <b>Progression adds</b>: how much weight is added when you move up, in whole weight steps.</li>
+  <li><b>Weight step</b>: the smallest change your equipment allows, such as one plate of a machine's stack or the next pair of dumbbells. Plus and minus go by this step wherever you pick a weight and show it (–5 and +5); tap <b>Change steps</b> under them to change it on the spot. By default 5 kg for a barbell, 2.5 kg for machines and cables, 2 kg for dumbbells (10, 5 and 5 lb). Set it in steps of 0.5 kg, or tap the number to type your own.</li>
   <li><b>Records</b>: your 1RM, 3RM, 5RM and 10RM, PR alerts on or off, and bests from before RepToire.</li>
-  <li><b>Move up / Move down</b> and <b>Remove from workout</b>.</li>
+  <li><b>Move exercise up / Move exercise down</b> and <b>Remove from workout</b>.</li>
 </ul>
 <p>An exercise has one level, shared by every workout it is in. Dumbbell exercises show “kg each”, bodyweight exercises the extra weight (“+10 kg” or “bodyweight”), and assisted exercises the assist.</p>
+<p><b>During a workout</b> the same menu changes today's workout only: another exercise, more or fewer sets, a pyramid, a ladder, the rest time, the order, <b>+ Add exercise</b> or <b>Remove for today</b>. After you save, the watch asks <b>Save changes?</b> Choose <b>Today only</b> or <b>Save to workout</b>. Your level (top set weight and reps) is always kept.</p>
 
 <h2 id="train">Train</h2>
 <ol>
   <li>On the start screen, tap a workout (or … for another one). It's ready on Train; nothing records yet.</li>
-  <li>Press <b>START</b>, or tap your first Done or DNF: the watch asks <b>Lock it in?</b> <b>Yes, record</b> starts the activity and the top line says <b>Locked in</b>. <b>No, just log</b> only logs the workout on the watch: it counts for your logbook, records and progression, but there is no Garmin Connect activity and nothing goes to Strava. The start screen then says <b>Session still open</b> above a button with your session number and a clock that counts from your first tick (for example <b>Session #12 · 0:14</b>), and Menu → Start activity records after all.</li>
-  <li>Do your sets. Tap the green <b>Done?</b> when you did all sets and reps, or <b>DNF</b> (“did not finish”, left) when you didn't. The button you chose fills in and shows the R with a tick from our logo; tap it again to undo. <b>Skip</b> (right) moves on and lets you come back later.</li>
-  <li>RepToire jumps to the next open exercise. The top line counts the exercises you finished (for example 2/6); the dots on the left show where you are.</li>
+  <li>Press <b>START</b>, or tap your first Next, Done? or DNF: the watch asks <b>Lock it in?</b> <b>Yes, record</b> starts the activity and the top line says <b>Locked in</b>. <b>No, just log</b> only logs the workout on the watch: it counts for your logbook, records and progression, but there is no Garmin Connect activity and nothing goes to Strava. The start screen then says <b>Session still open</b> above a button with your session number and a clock that counts from your first tick (for example <b>Session #12 · 0:14</b>), and Menu → <b>Record activity</b> records after all.</li>
+  <li>Do your sets, one tick per set. Every set is a block with its weight: the big light block in the middle is the set that is up, the sets to come stand on its right, the ones you ticked on its left. The line under it says which set and how many reps (<b>2/3 × 8 reps @ kgs</b>). Tap <b>Next</b> when you did the set, <b>Done?</b> at the last one, or <b>DNF</b> (“did not finish”, right) when a set didn't go. Done sets turn green, a DNF ochre.</li>
+  <li>Ticked the wrong one? The <b>left button</b> takes one set back. Or tap a ticked block to correct its weight or reps, or to remove the tick.</li>
+  <li>After the last set RepToire jumps to the next open exercise. Swipe up or down to pick another one yourself. The top line counts the exercises you finished (for example 2/6); the dots on the left show where you are.</li>
 </ol>
-<p>Need a change for today? Tap <b>±</b> next to the reps or weight; it's kept for next time. Below the buttons you see how it went last time, for example “last time: 80 kg”.</p>
-<p>With Plus+, RepToire asks <b>Reps left?</b> after each Done on an exercise with progressive overload: <b>Easy</b> (3 or more left), <b>Good</b> (1–2) or <b>Max</b> (0). No answer within 20 seconds counts as Good. Switch the question off in Settings → Ask reps left.</p>
+<p>The row of blocks moves along with you, with two sets in view on each side. Sets further away: tap the set counter (<b>2/3</b>) and open <b>Ladder</b>.</p>
+<p>Another weight today? Tap a block: only that set changes. The <b>reps</b> and <b>kgs</b> buttons under the blocks do the same for the set that is up. All sets at once? Tap the set counter (<b>2/3</b>) and change <b>Top set weight</b> or <b>Reps now</b>. Below the buttons you see how it went last time, for example <b>Last: 6 × 80 kg</b>.</p>
+<p>An exercise counts as done when you finished every set at your top weight: all sets when they are equal, the top set of a pyramid. A warm-up set that didn't go does not make it a DNF.</p>
+<p>With Plus+, RepToire asks <b>Reps left?</b> once per exercise with progressive overload, after your top set: <b>Easy</b> (3 or more left), <b>Good</b> (1–2) or <b>Max</b> (0). No answer within 20 seconds counts as Good. Switch the question off in Settings → Ask reps left.</p>
 <div class="pair">
   <figure><div class="watch sm"><img src="img/w-rir.png?v=7" alt="Reps left? Easy, Good, Max" loading="lazy"></div><figcaption>Reps left? (Plus+)</figcaption></figure>
-  <figure><div class="watch sm"><img src="img/w-locked.png?v=8" alt="Train screen with Locked in at the top" loading="lazy"></div><figcaption>Recording: Locked in</figcaption></figure>
+  <figure><div class="watch sm"><img src="img/w-locked.png?v=9" alt="Train screen while recording, with Locked in at the bottom" loading="lazy"></div><figcaption>Recording: Locked in</figcaption></figure>
 </div>
 <div class="pair">
-  <figure><div class="watch sm"><img src="img/w-lockin.png?v=7" alt="Lock it in? A big green plate Yes, record and a dark plate No, just log" loading="lazy"></div><figcaption>Your first Done: Lock it in?</figcaption></figure>
-  <figure><div class="watch sm"><img src="img/w-done.png?v=7" alt="Train screen: the Done button filled green with the R-tick" loading="lazy"></div><figcaption>Done: the R-tick</figcaption></figure>
+  <figure><div class="watch sm"><img src="img/w-lockin.png?v=7" alt="Lock it in? A big green plate Yes, record and a dark plate No, just log" loading="lazy"></div><figcaption>Your first tick: Lock it in?</figcaption></figure>
+  <figure><div class="watch sm"><img src="img/w-done.png?v=9" alt="Train screen: a set ticked, its block green" loading="lazy"></div><figcaption>A set done</figcaption></figure>
 </div>
 <div class="pair">
   <figure><div class="watch sm"><img src="img/w-logging.png?v=7" alt="Start screen: Session still open, Session #12 with a clock" loading="lazy"></div><figcaption>Logging without recording</figcaption></figure>
@@ -121,8 +130,8 @@
 <h2 id="rest">Rest countdown and alarms</h2>
 <p>At the top of the Train screen: your heart rate, a bell and the rest timer.</p>
 <ul>
-  <li><b>Rest timer</b>: tap to start. It counts down from 1:30; at 0:00 the watch beeps and vibrates and says <b>Rest done. Back to it.</b> Then it's straight back on 1:30, ready for your next set. Tap while it runs to stop it.</li>
-  <li><b>Your own rest time</b>: <b>hold</b> the timer (or Settings → Rest timer) and choose 0:15 to 10:00, in steps of 15 seconds.</li>
+  <li><b>Rest timer</b>: it starts by itself after every set. It counts down from 1:30; at 0:00 the watch beeps and vibrates and says <b>Rest done. Back to it.</b> Then it's straight back on 1:30, ready for your next set. Tap the timer to stop it, or to start it yourself.</li>
+  <li><b>Your own rest time</b>: <b>hold</b> the timer (or Settings → Rest timer) and choose 0:15 to 10:00, in steps of 15 seconds. An exercise can have its own rest time: its menu → <b>Rest timer</b>.</li>
   <li><b>Bell</b>: beep and vibration on or off, the rest time and the heart-rate alarm.</li>
   <li><b>Heart-rate alarm</b> <span class="plus-tag">Plus+</span>: while the rest timer runs, also beep as soon as your heart rate drops below your limit (after at least 20 seconds). Tap the heart rate to set the limit.</li>
 </ul>
@@ -130,41 +139,58 @@
 <h2 id="overload">Progressive overload <span class="plus-tag">Plus+</span></h2>
 <p>RepToire uses <b>double progression</b>: first more reps, then more weight.</p>
 <ul>
-  <li>Every Done adds one rep for next time, until the top of the rep range. With Reps left?, <b>Easy</b> adds two steps and <b>Max</b> keeps you where you are.</li>
-  <li>At the top of the range the weight goes up by the weight step and the reps go back to the bottom.</li>
+  <li>Every exercise you finish adds one rep for next time, until the top of the rep range. With Reps left?, <b>Easy</b> adds two steps and <b>Max</b> keeps you where you are.</li>
+  <li>At the top of the range the weight goes up by the progression step and the reps go back to the bottom. With a pyramid or a ladder, every set moves up along with your top set.</li>
   <li>Two DNFs in a row on the same exercise: one step back.</li>
   <li>For assisted exercises, up means less assist.</li>
 </ul>
-<p>The new targets are set when you save the workout. Right after a Done, the top line shows what's coming: <b>+2.5 kg next time</b> or <b>+1 rep next time</b>. Turn progressive overload off per exercise to keep your own numbers.</p>
+<p>The new targets are set when you save the workout. Right after your last set, the top line shows what's coming: <b>+2.5 kg next time</b> or <b>+1 rep next time</b>. Turn progressive overload off per exercise to keep your own numbers.</p>
 <p>In Basic every exercise is static: RepToire logs what you do and keeps your sets, reps and weight as you set them. Your progressive overload settings are kept and work again as soon as you have Plus+.</p>
 
 <h2 id="records">Records</h2>
-<p>For every exercise RepToire keeps your <b>1RM, 3RM, 5RM and 10RM</b>: the heaviest weight you finished for at least 1, 3, 5 or 10 reps (sets don't matter). 7 reps counts for 5RM, 3RM and 1RM.</p>
+<p>For every exercise RepToire keeps your <b>1RM, 3RM, 5RM and 10RM</b>: the heaviest weight you finished for at least 1, 3, 5 or 10 reps. Every set you finish counts, also the lighter sets of a pyramid. 7 reps counts for 5RM, 3RM and 1RM.</p>
 <p>Beat one and the watch shows a gold cup: <b>New PR! Added to your RepToire.</b> PR alerts are on by default for the big lifts (squats, deadlifts, presses, rows, pull-ups, dips, Olympic lifts) and can be switched per exercise under Records. Records and the PR moment are in Basic too.</p>
 
 <h2 id="finish">Finish and Garmin Connect</h2>
 <ol>
   <li>Swipe left to the Finish screen. When every exercise has a result it opens by itself.</li>
   <li>Tap <b>Finish</b> (or press START): choose <b>Resume</b>, <b>Save</b> or <b>Discard</b>.</li>
-  <li>Save: RepToire stores your results, sets your next targets, saves the activity to Garmin Connect and gets the next workout ready. The watch says <b>Showed up.</b> or <b>Added to your RepToire.</b> with your session number. Mostly DNF today? <b>Rough session? Still counts.</b></li>
+  <li>Save: RepToire stores your results, sets your next targets, saves the activity to Garmin Connect and gets the next workout ready. Changed the workout along the way? The watch asks <b>Save changes?</b>: <b>Today only</b> or <b>Save to workout</b>. The watch says <b>Showed up.</b> or <b>Added to your RepToire.</b> with your session number. Mostly DNF today? <b>Rough session? Still counts.</b></li>
 </ol>
-<p>In Garmin Connect your workout is a Strength Training activity called “RepToire” plus the workout name, with time, heart rate and calories. Under Stats → Connect IQ you see the total volume and one line per exercise (up to 8), for example “Squat 3x8 80kg”, with “DNF” after an exercise you didn't finish. The “Exercises” list in Garmin Connect is only filled by Garmin's own Strength activity; apps can't write to it.</p>
+<p>In Garmin Connect your workout is a Strength Training activity called “RepToire” plus the workout name, with time, heart rate and calories. Under Stats → Connect IQ you see the total volume and one line per exercise (up to 8), for example “Squat 3x8 80kg” (sets with their own weight: “8x60-70-80kg”), with “DNF” after an exercise you didn't finish. The “Exercises” list in Garmin Connect is only filled by Garmin's own Strength activity; apps can't write to it.</p>
+
+<h2 id="iphone">The iPhone app</h2>
+<p>The RepToire iPhone app is coming soon and is not available yet. This is how it works once it is.</p>
+<p>Typing on a watch is slow. With the RepToire iPhone app you edit your workouts on your phone, and your watch and phone keep in step.</p>
+<ol>
+  <li>On the watch, open <b>Menu → iPhone</b>. It shows a pair code of 6 letters and digits, valid for 10 minutes.</li>
+  <li>In the iPhone app, choose your Garmin watch and enter the pair code.</li>
+  <li>The watch asks <b>Link to iPhone?</b> Tap <b>Agree</b>. Without that there is no link.</li>
+</ol>
+<ul>
+  <li><b>Your workouts</b>: once linked, you edit them on your iPhone; on the watch the workout menus then say <b>Edit on your iPhone</b>. During a workout you can still change everything for today on the watch.</li>
+  <li><b>Your logbook on your iPhone</b>: off until you switch it on, on the watch under Settings → Linked to iPhone → <b>Logbook on iPhone</b>.</li>
+  <li><b>Watch stayed home?</b> Log the session in the iPhone app. Next time RepToire opens on your watch with your phone nearby, it takes the session in: logbook, records and your next targets. The start screen says <b>iPhone sessions added</b>.</li>
+  <li><b>Plus+</b>: a Plus+ subscription in the iPhone app also switches Plus+ on for your linked watch. Open RepToire on the watch with your phone nearby and the locks are gone. No phone? <a href="unlock.html">Solo for Garmin</a> unlocks one watch, once.</li>
+  <li><b>Unlink</b> any time: on the watch under Settings → Linked to iPhone, or in the iPhone app.</li>
+</ul>
+<p>What goes between your watch and your iPhone is end-to-end encrypted; see the <a href="privacy.html">privacy policy</a>. Your levels and history stay on your watch.</p>
 
 <h2 id="builder">Workout builder</h2>
-<p>Typing on a watch is slow. In the <a href="builder.html">workout builder</a> you put your workouts together in the browser and send them to your watch:</p>
+<p>A Garmin, but no iPhone? In the <a href="builder.html">workout builder</a> you put your workouts together in any browser and send them to your watch. It is free for everyone. With an iPhone, use the RepToire iPhone app instead: it keeps your watch and phone in step.</p>
 <ol>
   <li>On the watch, open <b>Menu → Workouts → Load workouts</b> (or tap <b>…</b> on the start screen). It shows a pair code of 6 letters and digits, valid for 10 minutes, and whether your phone is connected.</li>
   <li>In the builder, enter the pair code and tap <b>Send to watch</b>. Your watch doesn't need to be on.</li>
   <li>Open RepToire with your phone nearby (Bluetooth on, Garmin Connect app running), or tap <b>Check</b> on the Load workouts screen. The watch asks before it replaces your workouts.</li>
 </ol>
-<p>Your levels and history stay. A workout in progress is finished first. Sent workouts wait on our server until your watch picks them up and are deleted then, after 7 days at the latest.</p>
+<p>Per exercise you set the sets, reps and weight, and also the pyramid, a custom ladder, the rest timer, the weight step and what the progression adds. Leave a field on <b>keep</b> and your watch keeps what it has. Your levels and history stay. A workout in progress is finished first. Sent workouts wait on our server until your watch picks them up and are deleted then, after 7 days at the latest.</p>
 
 <h2 id="strava">Strava</h2>
 <p class="compat"><img src="img/strava-compatible.svg" alt="Compatible with Strava" width="219" height="19"></p>
 <p class="pending-note"><b>Waiting for Strava's review.</b> The Strava connection works, but until Strava approves RepToire, Strava lets only 10 athletes connect at the same time. When that limit is full, connecting may not work yet: try again later. Already connected? Then it keeps working. Everything else works without Strava.</p>
 <p>Garmin Connect already sends your workout to Strava, where it shows up as something like “Evening Weight Training”. Connect RepToire and that activity gets your workout name and a description.</p>
 <ol>
-  <li>On the watch: <b>Settings → Strava → Connect with Strava</b>. Read what RepToire does and tap <b>Agree</b>.</li>
+  <li>On the watch: <b>Menu → Strava → Connect with Strava</b>. Read what RepToire does and tap <b>Agree</b>.</li>
   <li>Open the Garmin Connect app on your phone, then tap <b>Send</b> on the watch.</li>
   <li>On your phone, tap <b>Sign In</b>, log in to Strava and tap <b>Authorize</b>. The watch shows <b>Strava connected</b>.</li>
 </ol>
@@ -179,10 +205,11 @@ Session #24 · Locked in 🔒
 Moved: 8,970 kg
 🔗 https://strava.com/clubs/reptoire</pre>
 <p>With a new record the title gets <b>· New PR 🏆</b> (1RM or 3RM) or <b>· New 5RM 🏆</b> / <b>· New 10RM 🏆</b>. Basic and Plus+ share exactly the same: the Strava connection is a free extra for everyone and may change or stop. Already wrote your own description on Strava? RepToire adds its lines below yours. When it's done, the start screen says <b>Shared. Kudos incoming.</b></p>
-<p>Make sure Garmin Connect sends activities to Strava (in Garmin Connect under Connected Apps). Disconnect any time in Settings → Strava → Disconnect.</p>
+<p>Make sure Garmin Connect sends activities to Strava (in Garmin Connect under Connected Apps). Disconnect any time in Menu → Strava → Disconnect.</p>
 
 <h2 id="progress">Progress and logbook</h2>
-<p>Tap the chart icon on the start screen (or Menu → Progress). The <b>Logbook</b> is at the top: your past workouts, newest first; tap one to see every exercise. Below it come your exercises, the ones you did most first. With Plus+, pick one for a chart of your working weight over time, with done and missed workouts and your best. Basic shows the last 10 workouts in the logbook; older ones are kept and come back with Plus+.</p>
+<p>Tap the chart icon on the start screen (or Menu → Progress). The <b>Logbook</b> is at the top: your past workouts, newest first; tap one to see every exercise, and an exercise to see its sets. Below it come your exercises, the ones you did most first. With Plus+, pick one for a chart of your working weight over time, with done and missed workouts and your best. Basic shows the last 10 workouts in the logbook; older ones are kept and come back with Plus+.</p>
+<p>The watch keeps your last 90 to 110 workouts; when it reaches 110, the oldest 20 make room. Your records stay. Want to keep every workout? Link the <a href="#iphone">iPhone app</a> and switch on Logbook on iPhone.</p>
 <div class="pair">
   <figure><div class="watch sm"><img src="img/w-progress.png?v=7" alt="Progress chart" loading="lazy"></div><figcaption>Progress (Plus+)</figcaption></figure>
   <figure><div class="watch sm"><img src="img/w-logbook.png?v=7" alt="Logbook" loading="lazy"></div><figcaption>Logbook</figcaption></figure>
@@ -191,14 +218,18 @@ Moved: 8,970 kg
 <h2 id="menu">Menu and settings</h2>
 <p>Press the menu button, tap the list icon at the bottom left of the start screen, or tap <b>Menu</b> on the Finish screen:</p>
 <ul>
-  <li><b>Get Plus+</b>: at the top until you have it. <b>Get Solo</b> there opens your watch code and <b>Check purchase</b>.</li>
-  <li><b>Start workout</b>, <b>Workouts</b> (with <b>+ Add workout</b> and <b>Load workouts</b> at the bottom), <b>Progress</b>.</li>
-  <li><b>Settings</b> (also the gear icon on the start screen): Strava, Rest timer, Alarms, Weight in lbs, Ask reps left (Plus+), Thrive (coming soon) and Move to new watch.</li>
+  <li><b>Get Plus+</b>: at the top until you have it, with both ways to get it: the subscription in the iPhone app, or <b>Get Solo</b>, which opens your watch code and <b>Check purchase</b>.</li>
+  <li>Your training, with its state under it: <b>Start workout</b> before you begin; <b>Record activity</b> when you are logging without an activity, to record after all; and while you record, your workout and how far you are (tap to go back to it).</li>
+  <li><b>Workouts</b> (with <b>+ Add workout</b> at the bottom, and <b>Load workouts</b> for the workout builder while your watch is not linked to an iPhone) and <b>Progress</b>.</li>
+  <li><b>iPhone</b>: <b>Linked</b> or <b>Not linked</b>. Tap it to link with a pair code, or once linked to see what the link does and to unlink.</li>
+  <li><b>Strava</b>: connected or not; tap it to connect or disconnect.</li>
+  <li><b>Plus+</b>: says <b>active</b> once you have it.</li>
+  <li><b>Settings</b> (also the gear icon on the start screen): Linked to iPhone (once linked), Rest timer, Alarms, Ask reps left (Plus+), Thrive (coming soon) and <b>Advanced settings</b>. That last one holds Weight in lbs (the watch asks first: your weights and logbook stay the same, your weight steps become round lb steps), Move to new watch and the version of the app.</li>
   <li><b>Discard activity</b>, while one is recording.</li>
 </ul>
 
 <h2 id="move">Move to a new watch</h2>
-<p>On your old watch open <b>Settings → Move to new watch</b>. After you agree, it sends your data encrypted and shows a move code: keep it safe, you need it for the new watch. You can move twice in 30 days; moving is a free extra, not a guarantee, so data can get lost in a move. Enter that code with the new watch's pair code (Menu → Workouts → Load workouts) on <a href="move.html">reptoire.app/move</a>, or type it on the new watch. The new watch asks before it replaces anything. Your unlock stays with the watch it was bought for; see <a href="support.html#newwatch">Support</a>.</p>
+<p>On your old watch open <b>Settings → Advanced settings → Move to new watch</b>. After you agree, it sends your data encrypted and shows a move code: keep it safe, you need it for the new watch. You can move twice in 30 days. Moving is a free extra, not a guarantee: data can get lost in a move, and the service may change or stop. On the new watch open <b>Settings → Advanced settings → Move to new watch → Restore backup</b> and type the code. The new watch asks before it replaces anything. Your unlock stays with the watch it was bought for; see <a href="support.html#newwatch">Support</a>.</p>
 
 <h2 id="music">Music</h2>
 <p>Garmin doesn't let apps show music controls, but your watch has them one press away: hold START and tap the music icon in the controls menu. This also works while RepToire is open.</p>
@@ -209,7 +240,7 @@ Moved: 8,970 kg
   <tr><th>Where</th><th>Swipe left</th><th>Swipe right</th><th>BACK</th><th>START</th></tr>
   <tr><td>Start</td><td>Train</td><td>Close the app (pause menu while recording)</td><td>Close the app (pause menu while recording)</td><td>Start recording</td></tr>
   <tr><td>Train</td><td>Finish</td><td>Start</td><td>Start (pause menu while recording)</td><td>Start or pause recording</td></tr>
-  <tr><td>Finish</td><td>Solo (until bought)</td><td>Train</td><td>Train</td><td>Start or pause recording</td></tr>
+  <tr><td>Finish</td><td>Solo (until you have Plus+)</td><td>Train</td><td>Train</td><td>Start or pause recording</td></tr>
 </table>
 </div>
 <p>On Train, swipe up or down to move between exercises, and hold the rest timer to change its length. Hold START for the controls menu with music.</p>

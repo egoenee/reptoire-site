@@ -38,7 +38,7 @@
 </header>
 <main class="prose">
 <h1>Privacy policy</h1>
-<p class="meta">Last updated: 15 December 2026</p>
+<p class="meta">Last updated: 19 December 2026</p>
 <p><b>Short version:</b> RepToire™ keeps your training data on your watch. The app has no analytics, no ads and no accounts. It only goes online to check for workouts you sent from the builder or the linked iPhone app, for Strava if you choose to connect it, to check a purchase, and to move your data to a new watch if you ask it to. We only receive personal data when you buy Solo for Garmin, sign up for news, email us, or connect Strava (short-lived notifications from Strava, see below), and we never sell it.</p>
 
 <h2>Who we are</h2>
@@ -55,7 +55,7 @@
 
 <h2 id="strava">Strava (optional)</h2>
 <p>The Strava connection is awaiting approval by Strava and may not be available yet.</p>
-<p>If you connect Strava on your watch (Settings → Strava), you log in on strava.com and allow RepToire to read and update your activities. After each workout you save, your watch asks our small Cloudflare service to find the matching Strava activity (by its start time) and to set its name and description: the workout name, your exercises with sets, reps and weight, whether you finished them, your new records, your session number and the total weight you moved (the same for Basic and Plus+).</p>
+<p>If you connect Strava on your watch (Menu → Strava), you log in on strava.com and allow RepToire to read and update your activities. After each workout you save, your watch asks our small Cloudflare service to find the matching Strava activity (by its start time) and to set its name and description: the workout name, your exercises with sets, reps and weight, whether you finished them, your new records, your session number and the total weight you moved (the same for Basic and Plus+).</p>
 <ul>
   <li>The Strava access tokens are stored only on your watch. Our service passes them on to Strava for each request and does not store or log them.</li>
   <li><b>Notifications from Strava.</b> While you are connected, Strava notifies our service when you have a new activity (any sport). A notification holds only your Strava athlete number, the activity number and a time. We keep it only while your watch is waiting for a RepToire workout to reach Strava, until that workout is done and for at most 24 hours; other notifications are deleted within 15 minutes. They are stored under a one-way code instead of your athlete number, never logged, and deleted when you disconnect (on the watch or on strava.com). This way your watch knows when your workout has arrived, and RepToire does not have to keep asking Strava.</li>
@@ -64,7 +64,7 @@
   <li>If you already wrote your own description on Strava, RepToire adds its lines below it and leaves your text as it is.</li>
   <li>The legal basis is your consent, given on the watch when you connect Strava. You can withdraw it any time by disconnecting. (Since 10 December 2026: notifications from Strava, as described above.)</li>
   <li>You can also connect or disconnect Strava from the linked RepToire iPhone app (see <a href="#link">Linking the RepToire iPhone app</a>); the Strava connection itself always lives on your watch.</li>
-  <li>Disconnect any time in Settings → Strava → Disconnect (this also revokes RepToire's access at Strava), or on strava.com under <a href="https://www.strava.com/settings/apps">Settings → My Apps</a>.</li>
+  <li>Disconnect any time in Menu → Strava → Disconnect (this also revokes RepToire's access at Strava), or on strava.com under <a href="https://www.strava.com/settings/apps">Settings → My Apps</a>.</li>
   <li>Want us to delete what we hold about your Strava connection? Email <a href="mailto:support@reptoire.app">support@reptoire.app</a>. We delete it and confirm by email when it is done, within 30 days at the latest. In practice notifications are already gone within 24 hours, and right away when you disconnect.</li>
 </ul>
 <p>Strava processes your data under the <a href="https://www.strava.com/legal/privacy">Strava Privacy Policy</a>. Strava may also collect and use data about how RepToire uses the Strava API (usage data) for its own purposes.</p>
@@ -96,7 +96,7 @@
 </ul>
 
 <h2 id="backup">Move to a new watch (optional)</h2>
-<p>If you tap Settings → Move to new watch and agree, your watch sends a copy of your workouts, exercise settings and levels, personal records, workout history and app settings (rest timer, alarms, units) to our Cloudflare service, together with a move code of 12 characters that your watch makes and shows you. You then enter that code on your new watch, or on <a href="move.html">reptoire.app/move</a> together with the load code of the new watch.</p>
+<p>If you tap Settings → Advanced settings → Move to new watch and agree, your watch sends a copy of your workouts, exercise settings and levels, personal records, workout history and app settings (rest timer, alarms, units) to our Cloudflare service, together with a move code of 12 characters that your watch makes and shows you. You then enter that code on your new watch, or on <a href="move.html">reptoire.app/move</a> together with the load code of the new watch.</p>
 <ul>
   <li>The copy is compressed and encrypted (AES-256) with a key derived from the move code. We do not store the code or the key, so the stored copy cannot be read without the code. Our service sees the data only for the moment it is sent or restored, and does not log it.</li>
   <li>Not in the copy: your heart rate, your name, your unlock, the Strava connection.</li>
