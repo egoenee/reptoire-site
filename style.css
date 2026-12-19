@@ -82,6 +82,11 @@ nav.links a.get:hover { background: var(--action-hover); color: #fff; }
 .btn.ghost:hover { border-color: var(--ink-muted); }
 .btn.on-night { border-color: rgba(239, 231, 214, .45); background: rgba(0, 0, 0, .25); color: var(--ivory); }
 .btn.on-night:hover { border-color: var(--ivory); }
+.unlock-form .consent { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.45; color: var(--ink-muted); margin: 18px 0 0; font-weight: 400; cursor: pointer; }
+.unlock-form .consent input { flex: none; width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--action); cursor: pointer; }
+.unlock-form .fine { font-size: 12px; line-height: 1.45; color: var(--ink-muted); margin: 8px 0 0 28px; }
+.btn:disabled, .btn[disabled] { opacity: .45; cursor: not-allowed; }
+.btn.primary:disabled:hover { background: var(--action); }
 .note { font-size: 14.5px; color: var(--ink-muted); margin: 14px 0 0; }
 
 /* sections */

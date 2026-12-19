@@ -70,10 +70,11 @@
     <option value="eu">European Union</option>
     <option value="world">Outside the European Union</option>
   </select>
+  <label class="consent"><input type="checkbox" id="ok" name="ok" required><span>I agree to the <a href="terms.html">terms</a> and to immediate delivery of Solo for Garmin, and I understand that I then lose my 14-day right of withdrawal.</span></label>
+  <p class="fine">Payments are handled securely by Stripe. In the EU you buy from Proefconcept, the maker of RepToire (price including VAT); outside the EU you buy through Stripe as reseller (merchant of record), who handles sales tax and VAT.</p>
   <p class="err" id="err" role="alert"></p>
-  <button class="btn primary" type="submit" id="go">Continue to payment</button>
+  <button class="btn primary" type="submit" id="go" disabled>Continue to payment</button>
 </form>
-<p class="note">By paying you agree to the <a href="terms.html">terms</a> and to immediate delivery of Solo for Garmin; you then lose your 14-day right of withdrawal. Payments are handled securely by Stripe. In the EU you buy from Proefconcept, the maker of RepToire (price including VAT); outside the EU you buy through Stripe as reseller (merchant of record), who handles sales tax and VAT.</p>
 
 <h2>3. Tap Check purchase on your watch</h2>
 <p>After paying, open RepToire on your watch (Menu → Get Plus+ → Get Solo), keep your phone with the Garmin Connect app nearby and tap <b>Check purchase</b>. Done. Right after paying it can take a minute before your watch finds the purchase. We also email you these steps. After a reset or reinstall, tap <b>Check purchase</b> again.</p>
@@ -110,13 +111,17 @@
 (function () {
   var f = document.getElementById('f'), d = document.getElementById('d'), r = document.getElementById('r'), err = document.getElementById('err'), go = document.getElementById('go');
   var ABC = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ', worker = f.getAttribute('data-worker');
-  if (!worker) { go.disabled = true; err.textContent = 'Buying opens soon.'; }
+  var ok = document.getElementById('ok');
+  function sync() { go.disabled = !worker || !ok.checked; }
+  ok.addEventListener('change', sync); sync();
+  if (!worker) { err.textContent = 'Buying opens soon.'; }
   function norm(t) { return t.toUpperCase().split('').filter(function (c) { return ABC.indexOf(c) >= 0; }).join(''); }
   f.addEventListener('submit', function (e) {
     e.preventDefault();
     var c = norm(d.value);
     if (/[01IO]/i.test(d.value.replace(/[-\s]/g, ''))) { err.textContent = 'Watch codes never contain 0, 1, I or O. Check the code on your watch.'; return; }
     if (c.length !== 8) { err.textContent = 'A watch code has 8 characters, like ABCD-EFGH.'; return; }
+    if (!ok.checked) { err.textContent = 'Please tick the box to agree before you continue.'; return; }
     if (!worker) return;
     location.href = worker + '/buy?d=' + c + (r.value ? '&r=' + r.value : '');
   });
