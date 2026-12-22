@@ -214,7 +214,7 @@ details.how summary { cursor: pointer; font-weight: 700; }
     <details class="how"><summary>How progression works</summary>
     <p class="note"><b>Progressive overload</b> on: RepToire adds a rep each time you complete all sets, up to the top of your rep range, then raises the weight and starts again at the bottom. Miss it twice in a row and it steps back once. One rep number (e.g. 5 to 5) means: same reps, more weight. Off: the same reps and weight every time. Progressive overload works with Plus+; in Basic the watch keeps your numbers as they are.</p></details>
     <details class="how"><summary>Pyramid, ladder, rest timer and steps</summary>
-    <p class="note"><b>Pyramid</b>: <b>Up</b> builds up to your top set (80 · 90 · 100 kg), <b>Down</b> starts with it, in steps of 2 × the weight step; <b>Off: same weight</b> gives every set the top set's weight. <b>Custom</b>: every set its own weight and reps; the heaviest set is your top set, and progressive overload moves the whole ladder along. <b>Rest timer</b>: a rest time for this exercise alone, or <b>Standard</b> for the rest timer of your watch. <b>Weight step</b>: the smallest change your equipment allows; plus and minus on your watch go by it. <b>Progression adds</b>: how much weight is added when you move up, in whole weight steps. Leave any of them on <b>keep</b> and your watch keeps what it has. They need the newest RepToire on your watch; an older version loads the rest and skips these.</p></details>
+    <p class="note"><b>Pyramid</b>: <b>Up</b> builds up to your top set (80 · 90 · 100 kg), <b>Down</b> starts with it, in steps of 2 × the equipment step for the heavy barbell and machine lifts (squats, deadlifts, bench press, leg press and the like) and 1 × for everything else; <b>Off: same weight</b> gives every set the top set's weight. <b>Custom</b>: every set its own weight and reps; the heaviest set is your top set, and progressive overload moves the whole ladder along. <b>Rest timer</b>: a rest time for this exercise alone, or <b>Standard</b> for the rest timer of your watch. <b>Weight step</b>: the smallest change your equipment allows; plus and minus on your watch go by it. <b>Progression adds</b>: how much weight is added when you move up, in whole weight steps. Leave any of them on <b>keep</b> and your watch keeps what it has. They need the newest RepToire on your watch; an older version loads the rest and skips these.</p></details>
     <p class="note">New workouts replace the ones on your watch. Your levels, weights and history stay; an empty weight keeps the weight the watch already has. If a workout is in progress, RepToire loads them after you finish it. Works with RepToire from the Connect IQ Store.</p>
   </div>
 
@@ -288,12 +288,14 @@ details.how summary { cursor: pointer; font-weight: 700; }
     e.lo = e.lad[t.ti].r; if (e.hi < e.lo) e.hi = e.lo;
     if (t.top !== null) e.w = String(t.top);
   }
+  // the Pyramid jumps 2 × the equipment step for these 16 heavy lifts, 1 × for everything else (DECISIONS-APPLE 85)
+  const PYR_DOUBLE = new Set(["c1", "c2", "c4", "c8", "c9", "c10", "c17", "c18", "c31", "c58", "c59", "c60", "c63", "c66", "c77", "c85"]);
   // per set how much lighter than the top set (k) and the reps difference with it (r); null = none
   function ladDiffs(e) {
     const n = e.s;
     if (n < 2) return null;
-    if (e.py === "up" || e.py === "down") {   // as the watch's Pyramid: steps of 2 × the weight step, never below 0
-      const s2 = 2 * stepOf(e), w = okW(e.w), cap = typeof w === "number" && !assist(e) ? w : 1100;
+    if (e.py === "up" || e.py === "down") {   // as the watch's Pyramid: 2 × the equipment step for 16 heavy lifts, else 1 × (DECISIONS-APPLE 85), never below 0
+      const s2 = (PYR_DOUBLE.has(e.id) ? 2 : 1) * stepOf(e), w = okW(e.w), cap = typeof w === "number" && !assist(e) ? w : 1100;
       return { k: Array.from({ length: n }, (_, i) => Math.min(cap, (e.py === "up" ? n - 1 - i : i) * s2)), r: null };
     }
     if (e.py === "own") {
@@ -371,7 +373,7 @@ details.how summary { cursor: pointer; font-weight: 700; }
         ownSync(e);
         const po = e.po !== false, reps = !po || e.lo === e.hi ? e.lo : e.lo + "-" + e.hi;
         const wt = okW(e.w);
-        // fields 6 and 7 (key lift, this workout only) are not the builder's; 8 to 11: ladder, rest, weight step, progression step
+        // fields 6 and 7 (key lift, this workout only) are not the builder's; 8 to 11: ladder, rest, equipment step, progression step
         const f = [e.id || "~" + clean(e.cn, 24), e.s, reps, wt === null ? "" : wt, po ? 1 : 0, "", "", ladCode(e), okRest(e.rt), stepNum(e.ws), po ? stepNum(e.ps) : ""];
         while (f.length > 5 && f[f.length - 1] === "") f.pop();   // a watch from before reads the first five and skips the rest
         return f.join("/");
@@ -447,10 +449,10 @@ details.how summary { cursor: pointer; font-weight: 700; }
             '<label class="fl" title="' + (own ? "The weight of your top set: change it in the ladder" : "Empty = keep the weight on your watch") + '"><span>' + (e.s > 1 ? "Top set weight" : "Weight") + '</span><span><input class="w' + (okW(e.w) === null ? " bad" : "") + '" inputmode="decimal" placeholder="keep" value="' + esc(e.w) + '" data-f="w"' + (own ? " disabled" : "") + '><span class="unit">' + u + KIND[k] + '</span></span></label>' +
             '<label class="fl" title="On: more reps up to the top of the range, then more weight. Off: the same reps and weight every time."><span>Progressive overload</span><span class="tgw"><input type="checkbox" role="switch" class="sw" data-f="po"' + (po ? " checked" : "") + ' aria-label="Progressive overload"></span></label></div>' +
             '<div class="eg">' +
-            (e.s > 1 ? '<label class="fl" title="Up builds up to your top set, Down starts with it, in steps of 2 × the weight step. Off gives every set the same weight."><span>Pyramid</span><span><select data-f="py" aria-label="Pyramid">' + pyOptions(e) + '</select></span></label>' : '') +
+            (e.s > 1 ? '<label class="fl" title="Up builds up to your top set, Down starts with it, in steps of 2 × the equipment step for the heavy lifts, 1 × for the rest. Off gives every set the same weight."><span>Pyramid</span><span><select data-f="py" aria-label="Pyramid">' + pyOptions(e) + '</select></span></label>' : '') +
             '<label class="fl" title="The rest after a set of this exercise. Standard = the rest timer of your watch."><span>Rest timer</span><span><select data-f="rt" aria-label="Rest timer">' + restOptions(e) + '</select></span></label>' +
-            '<label class="fl" title="The smallest change your equipment allows: plus and minus on your watch go by it. Empty = keep the step on your watch"><span>Weight step</span><span><input class="w' + (okStep(e.ws) === null ? " bad" : "") + '" inputmode="decimal" placeholder="keep" value="' + esc(e.ws || "") + '" data-f="ws"><span class="unit">' + u + '</span></span></label>' +
-            (po ? '<label class="fl" title="How much weight is added when you move up, in whole weight steps. Empty = keep the step on your watch"><span>Progression adds</span><span><input class="w' + (okStep(e.ps) === null ? " bad" : "") + '" inputmode="decimal" placeholder="keep" value="' + esc(e.ps || "") + '" data-f="ps"><span class="unit">' + u + '</span></span></label>' : '') +
+            '<label class="fl" title="The smallest change your equipment allows: plus and minus on your watch go by it. Empty = keep the step on your watch"><span>Equipment step</span><span><input class="w' + (okStep(e.ws) === null ? " bad" : "") + '" inputmode="decimal" placeholder="keep" value="' + esc(e.ws || "") + '" data-f="ws"><span class="unit">' + u + '</span></span></label>' +
+            (po ? '<label class="fl" title="How much weight is added when you move up, in whole equipment steps. Empty = keep the step on your watch"><span>Progression adds</span><span><input class="w' + (okStep(e.ps) === null ? " bad" : "") + '" inputmode="decimal" placeholder="keep" value="' + esc(e.ps || "") + '" data-f="ps"><span class="unit">' + u + '</span></span></label>' : '') +
             '</div>' +
             (e.s > 1 && (e.py === "up" || e.py === "down") ? '<p class="cat">Your sets: ' + esc(ladText(e)) + (typeof okStep(e.ws) === "number" ? "" : " (with the step your watch starts with, " + fmt(stdStep(e)) + " " + u + ")") + '</p>' : '') +
             (e.py === "raw" && e.s > 1 ? '<p class="cat">This exercise has a ladder from the code you pasted. It stays as it is until you choose another pyramid.</p>' : '') +
@@ -554,7 +556,7 @@ details.how summary { cursor: pointer; font-weight: 700; }
       const e = st.w[+t.closest("[data-w]").dataset.w].x[+t.closest("[data-x]").dataset.x], f = t.dataset.f;
       if (f === "py") { const was = e.py || ""; if (t.value === "own") ownStart(e, was); else { e.py = t.value; delete e.raw8; } }
       else if (f === "rt") e.rt = t.value;
-      else if (f === "ws" || f === "ps") {   // the progression step is a whole number of weight steps, as on the watch
+      else if (f === "ws" || f === "ps") {   // the progression step is a whole number of equipment steps, as on the watch
         const a = okStep(e.ws), b = okStep(e.ps);
         if (typeof a === "number" && typeof b === "number") { let n = Math.max(1, Math.round(b / a)); while (n > 1 && n * a > (lbs() ? 45 : 20) + 0.001) n--; e.ps = fmt4(n * a); }
       }
