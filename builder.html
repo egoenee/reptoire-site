@@ -179,7 +179,7 @@ details.how summary { cursor: pointer; font-weight: 700; }
 <p class="lead" style="margin-bottom:0">Build here, then tap <b>Load workouts</b> on your watch.</p>
 <nav class="stack" id="stack" aria-label="Your workouts"></nav>
 <p class="stack-tip">Tip: hold a plate or an exercise and drag it to change the order.</p>
-<div class="callout" role="note"><span class="ic" aria-hidden="true">i</span><p><b>Free for everyone.</b> Small tweaks, like a weight or a rep, are quicker on your watch. Got an iPhone? The RepToire iPhone app does this for you and keeps your watch and phone in step.</p></div>
+<div class="callout" role="note"><span class="ic" aria-hidden="true">i</span><p><b>Free for everyone.</b> Small tweaks, like a weight or a rep, are quicker on your watch. Got an iPhone? The RepToire iPhone app is coming soon: it does this for you and keeps your watch and phone in step.</p></div>
 <div class="builder" id="app">
   <div class="bar">
     <span>Weights in</span>
@@ -339,7 +339,7 @@ details.how summary { cursor: pointer; font-weight: 700; }
     const mn = Math.min(...k); k = k.map(v => v - mn);   // the top set has 0
     let ti = n - 1; for (let i = n - 1; i >= 0; i--) if (k[i] < 0.005) { ti = i; break; }
     r = r.map(v => v - r[ti]);
-    const s2 = 2 * stepOf(e), same = r.every(v => !v), is = m => same && k.every((v, i) => Math.abs(v - (m === "up" ? n - 1 - i : i) * s2) < 0.005);
+    const s2 = (PYR_DOUBLE.has(e.id) ? 2 : 1) * stepOf(e), same = r.every(v => !v), is = m => same && k.every((v, i) => Math.abs(v - (m === "up" ? n - 1 - i : i) * s2) < 0.005);
     if (n > 1 && is("up")) { e.py = "up"; delete e.raw8; return; }
     if (n > 1 && is("down")) { e.py = "down"; delete e.raw8; return; }
     const w = okW(e.w);
