@@ -21,14 +21,14 @@
 <link rel="icon" href="img/favicon.svg?v=7" type="image/svg+xml">
 <link rel="icon" href="img/favicon-512.png?v=7" type="image/png">
 <link rel="apple-touch-icon" href="img/favicon-180.png?v=7">
-<link rel="stylesheet" href="style.css?v=22">
+<link rel="stylesheet" href="style.css?v=23">
 <style>
 .builder { display: grid; gap: 18px; }
 .builder > * { min-width: 0; }
 .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--surface); }
 .seg button { border: 0; background: transparent; color: var(--muted); padding: 8px 16px; font: inherit; font-weight: 700; cursor: pointer; }
-.seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
 /* the three steps and the callout at the top */
 /* the workouts as a stack of plates: tap one to jump to it */
 .stack { display: grid; justify-items: center; gap: 4px; margin: 18px auto 0; max-width: 420px; }
@@ -134,7 +134,7 @@ body.drag-on, body.drag-on * { cursor: grabbing !important; -webkit-user-select:
 /* step 3: send */
 .send { border: 2px solid var(--accent); border-radius: 18px; scroll-margin-top: 80px; }
 .send h2 { display: flex; align-items: center; gap: 12px; margin-top: 0; }
-.send h2 .n { width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 18px; display: grid; place-items: center; flex: none; }
+.send h2 .n { width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 18px; display: grid; place-items: center; flex: none; }
 .lcwrap { position: relative; display: inline-block; }
 .lcb { display: flex; gap: 6px; }
 .lcb span { width: 42px; height: 56px; box-sizing: border-box; border: 2px solid var(--line); border-radius: 10px; background: var(--surface); display: grid; place-items: center; font: 800 26px/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--ink); }
