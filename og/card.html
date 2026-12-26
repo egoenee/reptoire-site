@@ -1,35 +1,25 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
-<!-- No emoji here: the render browser has no emoji font. Source of img/og-card.jpg (social preview, 1200x630). Render: headless Chrome, window 1200x630. Not linked from the site. -->
-<link rel="stylesheet" href="../style.css?v=15">
+<!-- Source of img/og-card.jpg (social preview, 1200x630). Render: headless Chrome, window 1200x630. Not linked from the site. -->
+<link rel="stylesheet" href="../style.css?v=24">
 <style>
-html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: var(--chalk); }
-.og { position: relative; width: 1200px; height: 630px; padding: 64px 0 0 72px; box-sizing: border-box; }
-.og .lock { height: 52px; width: auto; }
-.og .plates { margin: 36px 0 18px; } .og .plates i { height: 8px; border-radius: 4px; }
-.og .plates i:nth-child(1) { width: 38px; } .og .plates i:nth-child(2) { width: 48px; } .og .plates i:nth-child(3) { width: 58px; } .og .plates i:nth-child(4) { width: 68px; }
-.og h1 { font: 800 70px/1.04 var(--font-display); letter-spacing: -.01em; margin: 0; width: 660px; color: var(--ink); }
-.og p { font: 500 25px/1.35 var(--font-sans); color: var(--ink); width: 600px; margin: 20px 0 0; }
-.og p b { color: var(--plate-red); }
-.og .w { position: absolute; right: 120px; top: 70px; width: 350px; height: 350px; border-radius: 50%; background: var(--watch); padding: 14px; box-sizing: border-box;
-  box-shadow: 0 0 0 12px #2a2c2f, 0 0 0 16px #8d9096, 0 40px 70px -28px rgba(58,61,69,.6); }
-.og .w img { width: 100%; height: 100%; border-radius: 50%; display: block; }
-.og .act { position: absolute; right: 36px; top: 396px; width: 320px; padding: 16px 18px; transform: rotate(-3deg); margin: 0; }
-.og .act-title { font-size: 20px; margin: 2px 0 6px; } .og .act-desc { font-size: 13.5px; line-height: 1.45; }
-.og .act-foot { margin-top: 10px; padding-top: 8px; font-size: 14px; } .og .act-foot b { color: var(--plate-red); font-size: 17px; }
-.og .url { position: absolute; left: 72px; bottom: 34px; font: 700 22px/1 var(--font-sans); color: var(--ink-muted); }
+html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #15130f; }
+.og { position: relative; width: 1200px; height: 630px; overflow: hidden; }
+.og .photo { position: absolute; left: 0; top: 0; width: 1200px; height: 675px; display: block; }
+.og .smoke { position: absolute; inset: 0; background:
+  linear-gradient(180deg, rgba(21,19,15,0) 34%, rgba(21,19,15,.62) 62%, rgba(21,19,15,.94) 100%),
+  radial-gradient(75% 85% at 0% 100%, rgba(21,19,15,.8), rgba(21,19,15,0) 100%); }
+.og .lock { position: absolute; left: 40px; bottom: 178px; height: 66px; width: auto; }
+.og h1 { position: absolute; left: 48px; bottom: 44px; margin: 0; font: 800 52px/1.06 var(--font-display); letter-spacing: -.02em; color: #EFE7D6; white-space: nowrap; }
+.og .glass { position: absolute; margin: 0; box-sizing: border-box; }
+.og .glass img { display: block; }
 </style></head>
 <body><div class="og">
-  <img class="lock" src="../img/lockup.svg?v=6" alt="">
-  <div class="plates"><i></i><i></i><i></i><i></i></div>
-  <h1>Gym days deserve kudos too.</h1>
-  <p>Gym tracker for your watch. <b>Share every session</b> with your Strava network, straight from your wrist.</p>
-  <div class="w"><img src="../img/w-pr.png" alt=""></div>
-  <article class="act">
-    <div class="act-head"><span class="act-av">SV</span><div class="act-who">Sam V.<small>Just now · Garmin Venu 4</small></div></div>
-    <div class="act-title">Leg day · New PR</div>
-    <p class="act-desc">RepToire.app workout<br>Back squat 3×6 @ 40 kg ↑ +5 kg</p>
-    <div class="act-foot"><span><b>14</b> kudos</span><span>Weight Training</span></div>
-  </article>
-  <div class="url">reptoire.app</div>
+  <img class="photo" src="../img/gym2-2560.webp" alt="">
+  <div class="smoke"></div>
+  <img class="lock" src="../img/lockup-night.svg" alt="">
+  <h1>Gym days deserve<br>kudos too.</h1>
+  <div class="glass" style="--d:200px; left:526px; top:396px"><img src="../img/ws-home.webp" alt=""></div>
+  <div class="glass" style="--d:200px; left:974px; top:396px"><img src="../img/ws-pr2.webp" alt=""></div>
+  <div class="glass" style="--d:262px; left:719px; top:344px; z-index:2"><img src="../img/ws-train4.webp" alt=""></div>
 </div></body></html>
