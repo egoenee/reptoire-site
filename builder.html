@@ -21,7 +21,7 @@
 <link rel="icon" href="img/favicon.svg?v=7" type="image/svg+xml">
 <link rel="icon" href="img/favicon-512.png?v=7" type="image/png">
 <link rel="apple-touch-icon" href="img/favicon-180.png?v=7">
-<link rel="stylesheet" href="style.css?v=23">
+<link rel="stylesheet" href="style.css?v=24">
 <style>
 .builder { display: grid; gap: 18px; }
 .builder > * { min-width: 0; }
@@ -52,8 +52,8 @@ body.drag-on, body.drag-on * { cursor: grabbing !important; -webkit-user-select:
 .callout p { margin: 0; }
 /* a workout: one plate colour per workout (--c light, --cd deep), see brand guide: Builder exception */
 #wks { gap: 34px; }
-.wk { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
-.blk { background: color-mix(in srgb, var(--c) 13%, var(--surface)); border: 1px solid color-mix(in srgb, var(--c) 55%, var(--line)); border-left: 8px solid var(--cd); border-radius: 18px; padding: 18px 18px 16px; box-shadow: 0 2px 10px rgba(58,54,48,.07); }
+.wk { background: var(--paper); border: 1px solid var(--line); border-radius: 26px; padding: 16px; }
+.blk { background: color-mix(in srgb, var(--c) 13%, var(--surface)); border: 1px solid color-mix(in srgb, var(--c) 55%, var(--line)); border-left: 9px solid var(--cd); border-radius: 26px; padding: 20px 20px 18px; box-shadow: var(--lift); }
 .wk-head { display: flex; gap: 10px; align-items: flex-end; margin-bottom: 14px; }
 .wk-head .nmf { flex: 1; min-width: 0; display: grid; gap: 6px; }
 .tagrow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
@@ -124,15 +124,15 @@ body.drag-on, body.drag-on * { cursor: grabbing !important; -webkit-user-select:
 .add .own { flex: none; border: 0; background: none; padding: 8px 2px; font: inherit; font-size: 14px; font-weight: 700; color: var(--muted); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; white-space: nowrap; }
 .note.tip { margin: 10px 0 0; font-size: 13px; }
 .pill { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 8px 14px; font: inherit; font-weight: 700; cursor: pointer; }
-.pill.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-.addwk { width: 100%; border: 2px dashed var(--line); background: transparent; color: var(--ink); border-radius: 18px; padding: 22px; font: inherit; font-size: 17px; font-weight: 800; cursor: pointer; }
+.pill.primary { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: var(--rim); }
+.addwk { width: 100%; border: 2px dashed var(--line); background: transparent; color: var(--ink); border-radius: 26px; padding: 22px; font: inherit; font-size: 17px; font-weight: 800; cursor: pointer; }
 .addwk:hover { border-color: var(--ink-muted); background: var(--surface); }
 .addwk:disabled { opacity: .4; cursor: default; }
 .foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
 .textlink { border: 0; background: none; padding: 0; font: inherit; font-size: 14px; color: var(--muted); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 .textlink:hover { color: var(--accent); }
 /* step 3: send */
-.send { border: 2px solid var(--accent); border-radius: 18px; scroll-margin-top: 80px; }
+.send { border: 2px solid var(--accent); border-radius: 26px; scroll-margin-top: 80px; }
 .send h2 { display: flex; align-items: center; gap: 12px; margin-top: 0; }
 .send h2 .n { width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 18px; display: grid; place-items: center; flex: none; }
 .lcwrap { position: relative; display: inline-block; }
@@ -154,7 +154,7 @@ details.how summary { cursor: pointer; font-weight: 700; }
 /* phone: a bar to jump to step 3 */
 .gosend { display: none; }
 @media (max-width: 700px) {
-  .gosend { display: block; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 20; text-align: center; background: var(--accent); color: #fff; font-weight: 800; text-decoration: none; padding: 14px; border-radius: 999px; box-shadow: 0 6px 18px rgba(0,0,0,.2); }
+  .gosend { display: block; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 20; text-align: center; background: var(--accent); color: #fff; font-weight: 800; text-decoration: none; padding: 14px; border-radius: 999px; box-shadow: var(--rim), 0 6px 18px rgba(0,0,0,.2); }
   .gosend[hidden] { display: none; }
   .row .ctl .ib { width: 32px; height: 32px; }
   .blk { padding: 14px 12px 12px; border-left-width: 6px; }

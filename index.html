@@ -24,8 +24,9 @@
 <link rel="canonical" href="https://reptoire.app/">
 <link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="img/gym-1440.webp" imagesrcset="img/gym-960.webp 960w, img/gym-1440.webp 1440w" imagesizes="100vw" type="image/webp">
-<link rel="stylesheet" href="style.css?v=23">
+<link rel="preload" as="image" media="(max-width: 640px)" href="img/gym2-m-780.webp" imagesrcset="img/gym2-m-780.webp 780w, img/gym2-m-1170.webp 1170w" imagesizes="100vw" type="image/webp">
+<link rel="preload" as="image" media="(min-width: 641px)" href="img/gym2-1440.webp" imagesrcset="img/gym2-960.webp 960w, img/gym2-1440.webp 1440w, img/gym2-2560.webp 2560w" imagesizes="100vw" type="image/webp">
+<link rel="stylesheet" href="style.css?v=24">
 </head>
 <body>
 <header class="top">
@@ -44,8 +45,10 @@
 <main>
 <section class="home-hero">
   <picture class="hh-photo">
-    <source type="image/webp" srcset="img/gym-960.webp 960w, img/gym-1440.webp 1440w" sizes="100vw">
-    <img src="img/gym-1440.jpg" srcset="img/gym-960.jpg 960w, img/gym-1440.jpg 1440w" sizes="100vw" alt="An athlete in a warm, sunlit gym checks the Garmin on their wrist, next to a loaded barbell." width="1440" height="720" fetchpriority="high">
+    <source media="(max-width: 640px)" type="image/webp" srcset="img/gym2-m-780.webp 780w, img/gym2-m-1170.webp 1170w" sizes="100vw">
+    <source media="(max-width: 640px)" srcset="img/gym2-m-780.jpg">
+    <source type="image/webp" srcset="img/gym2-960.webp 960w, img/gym2-1440.webp 1440w, img/gym2-2560.webp 2560w" sizes="100vw">
+    <img src="img/gym2-1440.jpg" srcset="img/gym2-960.jpg 960w, img/gym2-1440.jpg 1440w" sizes="100vw" alt="An athlete in a light, sunlit gym checks the watch on their wrist, next to a loaded barbell." width="1440" height="810" fetchpriority="high">
   </picture>
   <div class="hh-shade" aria-hidden="true"></div>
   <div class="hh-trio" id="trio" role="img" aria-label="RepToire screens on the watch: the start screen, Back squat 3×8 at 40 kg, New PR!, Reps left?, progress per exercise and the logbook.">
@@ -55,15 +58,23 @@
     <div class="glass " data-s="rir"><picture><source type="image/webp" srcset="img/ws-rir.webp"><img src="img/ws-rir.png" alt="" width="640" height="640" loading="lazy" decoding="async"></picture></div>
     <div class="glass " data-s="progress"><picture><source type="image/webp" srcset="img/ws-progress2.webp"><img src="img/ws-progress2.png" alt="" width="640" height="640" loading="lazy" decoding="async"></picture></div>
     <div class="glass " data-s="logbook"><picture><source type="image/webp" srcset="img/ws-logbook.webp"><img src="img/ws-logbook.png" alt="" width="640" height="640" loading="lazy" decoding="async"></picture></div>
+    <div class="glass aw" data-s="aw-squat" data-c="aw"><img src="img/aw-squat.webp" alt="" width="422" height="514" loading="lazy" decoding="async"></div>
+    <div class="glass aw" data-s="aw-pull" data-c="aw"><img src="img/aw-pull.webp" alt="" width="500" height="609" loading="lazy" decoding="async"></div>
+    <div class="glass aw" data-s="aw-done" data-c="aw"><img src="img/aw-done.webp" alt="" width="422" height="514" loading="lazy" decoding="async"></div>
+    <div class="glass ip" data-s="ip-launch" data-c="ip"><img src="img/ip-launch.webp" alt="" width="560" height="1212" loading="lazy" decoding="async"></div>
+    <div class="glass ip" data-s="ip-workouts" data-c="ip"><img src="img/ip-workouts.webp" alt="" width="560" height="1212" loading="lazy" decoding="async"></div>
+    <div class="glass ip" data-s="ip-edit" data-c="ip"><img src="img/ip-edit.webp" alt="" width="560" height="1212" loading="lazy" decoding="async"></div>
   </div>
-  <div class="hh-switch" id="trio-switch" role="group" aria-label="Show screens for" hidden>
+  <div class="hh-switch" id="trio-switch" role="group" aria-label="Show screens for">
     <button type="button" aria-pressed="true" data-p="garmin">Garmin</button><button type="button" aria-pressed="false" data-p="watch">Apple Watch</button><button type="button" aria-pressed="false" data-p="iphone">iPhone</button>
   </div>
+  <p class="hh-soon" id="trio-soon" aria-live="polite"></p>
   <div class="wrap hh-text">
+    <img class="hh-logo" src="img/lockup-night.svg?v=7" alt="" width="200" height="45">
     <p class="hh-kicker">RepToire™ · Gym &amp; Strength Workout Tracker for Garmin</p>
     <h1>Gym days deserve kudos too.</h1>
     <div class="cta">
-      <a class="btn primary" href="#get">Try for free!</a>
+      <a class="btn primary rim" href="#get">Try for free!</a>
       <a class="btn on-night" href="howto.html">How it works</a>
     </div>
     <p class="hh-note">Free to start · Try everything free for 14 days on Garmin</p>
@@ -74,18 +85,18 @@
   <div class="wrap">
     <div class="pgrid">
       <div class="pillar">
-        <span class="picon blue" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 2.5h6M9 21.5h6"/><circle cx="12" cy="12" r="7.2"/><path d="M9.6 10.2v.4M14.4 10.2v.4"/><path class="hl" d="M9.2 13.4c1.5 1.8 4.1 1.8 5.6 0"/></svg></span>
-        <h2 class="h3">Your buddy, on your wrist.</h2>
+        <span class="picon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 2.5h6M9 21.5h6"/><circle cx="12" cy="12" r="7.2"/><path d="M9.6 10.2v.4M14.4 10.2v.4"/><path class="hl" d="M9.2 13.4c1.5 1.8 4.1 1.8 5.6 0"/></svg></span>
+        <h2>Your buddy, on your wrist.</h2>
         <p>Adjust your workout as you go. Rest timer and heart-rate alarm on your Garmin. Everything runs and saves on the watch, fully offline.</p>
       </div>
-      <div class="pillar">
-        <span class="picon green" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 12h3M20 12h1.5"/><rect x="6" y="9.5" width="2.6" height="5" rx="1.3"/><rect x="10.2" y="7" width="2.6" height="10" rx="1.3"/><rect x="14.4" y="4" width="3" height="16" rx="1.5"/></svg></span>
-        <h2 class="h3">Grows with you.</h2>
+      <div class="pillar club-y">
+        <span class="picon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 12h3M20 12h1.5"/><rect x="6" y="9.5" width="2.6" height="5" rx="1.3"/><rect x="10.2" y="7" width="2.6" height="10" rx="1.3"/><rect x="14.4" y="4" width="3" height="16" rx="1.5"/></svg></span>
+        <h2>Grows with you.</h2>
         <p>Tick each set. <i>Reps left?</i> asks how it felt, and progressive overload adjusts your next workout.</p>
       </div>
-      <div class="pillar">
-        <span class="picon red" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.3"/><path d="M12 9.5v6.5M12 16l-3 5M12 16l3 5"/><path d="M12 11L6.5 5M12 11l5.5-6"/><path class="hl" d="M3.5 9.5l1.6.4M20.5 9.5l-1.6.4"/></svg></span>
-        <h2 class="h3">Kudos incoming.</h2>
+      <div class="pillar club-b">
+        <span class="picon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.3"/><path d="M12 9.5v6.5M12 16l-3 5M12 16l3 5"/><path d="M12 11L6.5 5M12 11l5.5-6"/><path class="hl" d="M3.5 9.5l1.6.4M20.5 9.5l-1.6.4"/></svg></span>
+        <h2>Kudos incoming.</h2>
         <p>Connect Strava and every workout posts with your sets, weights and new PRs. Free for everyone, rolling out to the first users while Strava reviews the app.</p>
       </div>
     </div>
@@ -118,7 +129,7 @@
           <li>Workouts both ways, and your Garmin logbook on your phone</li>
         </ul>
       </div>
-      <div class="tier" id="solo">
+      <div class="tier club-y" id="solo">
         <h3>Solo for Garmin</h3>
         <div class="price">€9.99<small>once · $9.99 outside the EU</small></div>
         <span class="promo">€5 off with code <b>FIRST50</b> · first 50 buyers</span>
@@ -129,7 +140,7 @@
         </ul>
         <div class="cta"><a class="btn primary" href="unlock.html">Get Solo</a></div>
       </div>
-      <div class="tier soon" id="thrive">
+      <div class="tier soon club-r" id="thrive">
         <h3>Thrive</h3>
         <div class="price">Coming soon</div>
         <ul>
@@ -176,7 +187,7 @@
     <h2>Now in the Connect IQ Store.</h2>
     <p>Free to download. For 40+ round Garmin touchscreen watches.</p>
     <div class="cta">
-      <a class="btn primary" href="https://apps.garmin.com/en-US/apps/1be84c58-7940-4cfe-8e1e-61b7b8a40e39" rel="noopener">Get it on Connect IQ</a>
+      <a class="btn ivory" href="https://apps.garmin.com/en-US/apps/1be84c58-7940-4cfe-8e1e-61b7b8a40e39" rel="noopener">Get it on Connect IQ</a>
       <a class="btn on-night" href="support.html#watches">Supported watches</a>
     </div>
   </div>
@@ -191,22 +202,26 @@
   </div>
 </footer>
 <script>
-/* hero carousel: the smoked-glass screens rotate every 3 s (static with reduced motion) */
+/* hero carousel: the watch screens rotate every 3 s (static with reduced motion) */
 (function () {
   var trio = document.getElementById('trio'); if (!trio) return;
   var SETS = { garmin: ['home', 'workout', 'pr', 'rir', 'progress', 'logbook'] };
-  SETS.watch = SETS.garmin; SETS.iphone = SETS.garmin;   /* placeholders until the iOS screens are in */
+  SETS.watch = ['aw-squat', 'aw-pull', 'aw-done']; SETS.iphone = ['ip-launch', 'ip-workouts', 'ip-edit'];
+  var LABEL = { garmin: trio.getAttribute('aria-label'),
+    watch: 'RepToire on the Apple Watch: Lat pulldown at 55 kg, and Back squat at 100 kg, set by set.',
+    iphone: 'RepToire on the iPhone: the opening screen, My workouts, and the sets of an exercise.' };
+  var soon = document.getElementById('trio-soon');
   var all = Array.prototype.slice.call(trio.querySelectorAll('.glass'));
   var byName = {}; all.forEach(function (el) { byName[el.dataset.s] = el; });
   var list = SETS.garmin, i = 0, timer = null;
   trio.classList.add('carousel');
   function place() {
     var n = list.length;
-    all.forEach(function (el) { el.className = 'glass off'; });
+    all.forEach(function (el) { el.className = 'glass off ' + (el.dataset.c || ''); });
     for (var k = 0; k < n; k++) {
       var el = byName[list[k]]; if (!el) continue;
       var rel = (k - i + n) % n;
-      el.className = 'glass ' + (rel === 0 ? 'pos-l' : rel === 1 ? 'pos-m' : rel === 2 ? 'pos-r' : rel === n - 1 ? 'out-l' : 'out-r');
+      el.className = 'glass ' + (rel === 0 ? 'pos-l' : rel === 1 ? 'pos-m' : rel === 2 ? 'pos-r' : rel === n - 1 ? 'out-l' : 'out-r') + ' ' + (el.dataset.c || '');
       var img = el.querySelector('img'); if (img && rel <= 3) img.loading = 'eager';
     }
   }
@@ -220,7 +235,10 @@
   if (sw) sw.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     sw.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-    list = SETS[b.dataset.p] || SETS.garmin; i = 0; place(); stop(); start();
+    var p = b.dataset.p; list = SETS[p] || SETS.garmin; i = 0;
+    trio.dataset.p = p; trio.setAttribute('aria-label', LABEL[p]);
+    if (soon) soon.textContent = p === 'garmin' ? '' : 'Coming soon to iPhone and Apple Watch';
+    place(); stop(); start();
   });
 })();
 </script>
